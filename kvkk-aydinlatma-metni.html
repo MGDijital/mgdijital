@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1730">
+  <meta name="theme-color" content="#f5f5f7">
   <meta name="description" content="MG Dijital iletişim kanalları kapsamında kişisel verilerin işlenmesine ilişkin aydınlatma metni.">
   <title>KVKK Aydınlatma Metni | MG Dijital</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" href="favicon.png" sizes="96x96">
   <style>
     :root{--navy:#0b1730;--navy2:#102343;--blue:#3778f6;--ink:#18243a;--muted:#66748b;--line:#e3e9f2;--bg:#f5f7fb}
     *{box-sizing:border-box}
@@ -25,25 +24,7 @@
       gap: 16px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: white;
-      text-decoration: none;
-      overflow: hidden;
-    }
-    .site-logo {
-      max-height: 90px;
-      width: auto;
-      object-fit: contain;
-      border-radius: 8px;
-      transform: scale(1.2);
-      transform-origin: center;
-    }
     .brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,#4e8cff,#2460d8);font:800 16px Manrope}
-    .brand b{display:block;font:800 16px Manrope}
-    .brand small{display:block;color:#aebbd0;font-size:9px;letter-spacing:.13em}
     .back{color:#d9e5fa;text-decoration:none;font-weight:600;font-size:13px}
     .hero{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:46px 0 66px}
     .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9bbcff;font-weight:700}
@@ -63,15 +44,19 @@
     .contact small{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}
     .contact strong{font-size:14px}
     .footer{padding:22px 0;color:#7a879a;font-size:12px;text-align:center}
-    @media(max-width:620px){.navin{height:66px}.brand small{font-size:8px}.back{font-size:11px}.hero{padding:36px 0 54px}.contact{grid-template-columns:1fr}.document{padding:21px}}
+    @media(max-width:620px){.navin{height:66px}.back{font-size:11px}.hero{padding:36px 0 54px}.contact{grid-template-columns:1fr}.document{padding:21px}}
   </style>
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/site-ui.js" defer></script>
 </head>
-<body>
+<body class="mg-site page-legal page-kvkk">
+<a class="skip-link" href="#main-content">İçeriğe geç</a>
   <header class="nav">
     <div class="wrap navin">
       <a class="brand" href="index.html">
-        <img src="img/logo.png" alt="MG Dijital Logo" class="site-logo">
-        <span><b>MG Dijital</b><small>TASARIM VE WEB ÇÖZÜMLERİ</small></span>
+        <img src="img/logo.png" width="500" height="500" alt="" class="site-logo">
+        <span class="brand-name"><strong>MG Dijital</strong><small>TASARIM VE WEB ÇÖZÜMLERİ</small></span>
       </a>
       <a class="back" href="index.html">← Ana sayfaya dön</a>
     </div>
@@ -83,7 +68,7 @@
       <p>MG Dijital'in e-posta ve WhatsApp iletişim kanalları üzerinden iletilen bilgi ve demo talepleri kapsamında kişisel verilerin işlenmesine ilişkin bilgilendirme.</p>
     </div>
   </section>
-  <main class="wrap">
+  <main id="main-content" class="wrap">
     <article class="document">
       <div class="updated">Son güncelleme: 10 Kasım 2026</div>
 

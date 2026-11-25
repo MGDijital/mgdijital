@@ -4,13 +4,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0b1730">
+    <meta name="theme-color" content="#f5f5f7">
     <meta name="description" content="MG Dijital hakkında bilgi alın ve teknik servis dijital form çözümü için e-posta veya WhatsApp üzerinden demo talep edin.">
-    <title>İletişim ve Demo | MG Dijital</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <title>İletişim ve Demo Talebi | MG Dijital</title>
+    <link rel="canonical" href="https://www.mgdijitalcozumler.com/iletisim">
+    <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" href="favicon.png" sizes="96x96">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="MG Dijital">
+    <meta property="og:title" content="İletişim ve Demo Talebi | MG Dijital">
+    <meta property="og:description" content="MG Dijital hakkında bilgi alın ve teknik servis dijital form çözümü için e-posta veya WhatsApp üzerinden demo talep edin.">
+    <meta property="og:url" content="https://www.mgdijitalcozumler.com/iletisim">
+    <meta property="og:image" content="https://www.mgdijitalcozumler.com/img/og-cover.png">
+    <meta property="og:image:alt" content="MG Dijital, teknik servis formlarını dijitale taşıma çözümü">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "ContactPage",
+            "@id": "https://www.mgdijitalcozumler.com/iletisim#webpage",
+            "url": "https://www.mgdijitalcozumler.com/iletisim",
+            "name": "İletişim ve Demo Talebi | MG Dijital",
+            "inLanguage": "tr-TR",
+            "isPartOf": { "@id": "https://www.mgdijitalcozumler.com/#website" },
+            "about": { "@id": "https://www.mgdijitalcozumler.com/#organization" }
+        }
+    </script>
 
     <style>
         :root {
@@ -51,26 +71,8 @@
             gap: 16px;
         }
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            color: white;
-            text-decoration: none;
-            overflow: hidden;
-        }
 
-        .site-logo {
-            max-height: 90px;
-            width: auto;
-            object-fit: contain;
-            border-radius: 8px;
-            transform: scale(1.2);
-            transform-origin: center;
-        }
 
-        .brand b { display: block; font: 800 16px Manrope; }
-        .brand small { font-size: 9px; letter-spacing: .13em; color: #aebbd0; }
         .back { color: #d9e5fa; text-decoration: none; font-weight: 600; white-space: nowrap; }
         .back:hover, .footer a:hover { color: white; }
 
@@ -278,13 +280,10 @@
             .panel { padding: 20px; }
             .footerin { flex-direction: column; }
             .navin { min-height: 68px; }
-            .site-logo { max-height: 36px; }
         }
 
         @media(max-width:480px) {
             .wrap { width: calc(100% - 24px); }
-            .brand { gap: 8px; }
-            .brand small { font-size: 8px; }
             .back { font-size: 12px; }
             .panel { padding: 16px; }
             .steps-note { grid-template-columns: 1fr; }
@@ -300,13 +299,17 @@
         .mg-consent-actions button[data-mg-consent="accept"] { background: #3778f6; border-color: #3778f6; color: white; }
         .mg-consent-settings { cursor: pointer; border: 0; background: none; padding: 0; text-decoration: underline; color: inherit; font: inherit; }
     </style>
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script src="js/site-ui.js" defer></script>
 </head>
-<body>
+<body class="mg-site page-contact">
+<a class="skip-link" href="#main-content">İçeriğe geç</a>
 <header class="nav">
     <div class="wrap navin">
         <a class="brand" href="index.html" data-mg-event="mg_nav_click" data-mg-label="home_logo" data-mg-placement="header">
-            <img src="img/logo.png" alt="MG Dijital Logo" class="site-logo">
-            <span><b>MG Dijital</b><small>TASARIM VE WEB ÇÖZÜMLERİ</small></span>
+            <img src="img/logo.png" alt="" class="site-logo" width="500" height="500">
+            <span class="brand-name"><strong>MG Dijital</strong><small>TASARIM VE WEB ÇÖZÜMLERİ</small></span>
         </a>
         <a class="back" href="index.html" data-mg-event="mg_nav_click" data-mg-label="return_home" data-mg-placement="header">← Ana sayfaya dön</a>
     </div>
@@ -320,7 +323,7 @@
     </div>
 </section>
 
-<main class="wrap main">
+<main id="main-content" class="wrap main">
     <div class="contact-grid">
         <section class="panel" data-mg-section="contact_methods">
             <h2>Doğrudan iletişim</h2>
@@ -352,7 +355,7 @@
             <div class="quick-note">E-posta bağlantısı cihazınızın e-posta uygulamasında yeni bir taslak açar. Telefon bağlantısı arama ekranını, WhatsApp bağlantısı ise sohbet ekranını açar.</div>
         </section>
 
-        <section class="panel" data-mg-section="demo_methods">
+        <section class="panel demo-panel" data-mg-section="demo_methods">
             <h2>Nasıl demo talep edebilirim?</h2>
             <p class="intro">Aşağıdaki seçeneklerden birini kullanın. Hazır mesaj taslağı açılır; göndermeden önce içeriği düzenleyebilirsiniz.</p>
 
