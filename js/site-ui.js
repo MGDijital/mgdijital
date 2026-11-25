@@ -4,6 +4,17 @@
   document.documentElement.classList.add('js');
   const mobile = window.matchMedia('(max-width: 1000px)');
 
+  // Map public page URLs to local HTML files when opening the site from disk.
+  if (window.location.protocol === 'file:') {
+    const siteRoot = new URL('../', document.currentScript.src);
+    for (const link of document.querySelectorAll('a[href^="/"]:not([href^="//"])')) {
+      const target = new URL(link.getAttribute('href').slice(1), siteRoot);
+      if (target.pathname.split('/').pop().includes('.')) continue;
+      target.pathname += target.pathname.endsWith('/') ? 'index.html' : '.html';
+      link.href = target.href;
+    }
+  }
+
   document.querySelectorAll('[data-menu-toggle]').forEach((toggle) => {
     const panel = document.getElementById(toggle.getAttribute('aria-controls'));
     if (!panel) return;

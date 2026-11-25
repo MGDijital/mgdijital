@@ -13,6 +13,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import vm from 'node:vm';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const fileRoot = pathToFileURL(root + path.sep).href;
 const output = await fs.mkdtemp(path.join(os.tmpdir(), 'mg-ui-review-'));
 const pageRoutes = {
   'index.html': '/',
@@ -27,7 +28,8 @@ const pages = Object.keys(pageRoutes);
 const filesByRoute = Object.fromEntries(Object.entries(pageRoutes).map(([file, route]) => [route, file]));
 const seoOrigin = 'https://www.mgdijitalcozumler.com';
 const sitemap = await fs.readFile(path.join(root, 'sitemap.xml'), 'utf8');
-const sitemapUrls = new Set(Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), match => match[1].trim()));
+const sitemapEntries = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), match => match[1].trim());
+const sitemapUrls = new Set(sitemapEntries);
 const report = { output, syntax: [], pages: [], checks: [], warnings: [], failures: [] };
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 const check = (name, passed, details) => {
@@ -56,7 +58,7 @@ for (const file of await fs.readdir(path.join(root, 'js'))) {
   try { new vm.Script(await fs.readFile(path.join(root, 'js', file), 'utf8'), { filename: file }); report.syntax.push(`js/${file}`); }
   catch (error) { check(`js/${file} parses`, false, error.message); }
 }
-const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon', '.pdf': 'application/pdf' };
+const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon', '.pdf': 'application/pdf', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml' };
 const server = http.createServer(async (request, response) => {
   try {
     const route = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
@@ -76,10 +78,19 @@ const base = `http://127.0.0.1:${server.address().port}`;
 let browser;
 let socket;
 try {
+  const sitemapResponse = await fetch(`${base}/sitemap.xml`);
+  check('The XML sitemap is served and contains unique URLs',
+    sitemapResponse.ok && sitemapResponse.headers.get('content-type') === mime['.xml'] &&
+    await sitemapResponse.text() === sitemap && sitemapUrls.size > 0 && sitemapUrls.size === sitemapEntries.length);
+  const robotsResponse = await fetch(`${base}/robots.txt`);
+  const robots = await robotsResponse.text();
+  check('robots.txt advertises the public sitemap', robotsResponse.ok &&
+    robots.split(/\r?\n/).includes(`Sitemap: ${seoOrigin}/sitemap.xml`));
   for (const url of sitemapUrls) {
     const { pathname } = new URL(url);
     const response = await fetch(`${base}${pathname}`);
-    check(`Sitemap URL serves its page: ${pathname}`, Object.hasOwn(filesByRoute, pathname) && response.ok && await response.text() === sources[filesByRoute[pathname]]);
+    check(`Sitemap URL serves its page: ${pathname}`, url === `${seoOrigin}${pathname}` &&
+      Object.hasOwn(filesByRoute, pathname) && response.ok && !response.redirected && await response.text() === sources[filesByRoute[pathname]]);
   }
   const missing = await fetch(`${base}/demo/page-that-does-not-exist`);
   check('Missing page serves the 404 page with HTTP 404', missing.status === 404 && await missing.text() === sources['404.html'] && Boolean(sources['404.html']));
@@ -132,7 +143,8 @@ try {
   let current;
   on('Runtime.exceptionThrown', event => current?.errors.push(event.exceptionDetails.exception?.description || event.exceptionDetails.text));
   on('Fetch.requestPaused', event => {
-    const local = event.request.url.startsWith(base) || /^(data:|about:|blob:)/.test(event.request.url);
+    const url = event.request.url;
+    const local = url.startsWith(base) || url.startsWith(fileRoot) || /^(data:|about:|blob:)/.test(url);
     send(local ? 'Fetch.continueRequest' : 'Fetch.failRequest', local ? { requestId: event.requestId } : { requestId: event.requestId, errorReason: 'BlockedByClient' }).catch(() => {});
   });
   await send('Page.enable');
@@ -140,13 +152,14 @@ try {
   await send('Fetch.enable', { patterns: [{ urlPattern: '*' }] });
   await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   await send('Page.addScriptToEvaluateOnNewDocument', { source: "try{localStorage.removeItem('mg_analytics_consent_v1')}catch{}; window.print=()=>{window.__uiPrintRequests=(window.__uiPrintRequests||0)+1};" });
-  const navigate = async file => {
+  const navigateToUrl = async url => {
     const loaded = new Promise(resolve => { let remove; const timer = setTimeout(() => { remove(); resolve(); }, 10000); remove = on('Page.loadEventFired', () => { clearTimeout(timer); remove(); resolve(); }); });
-    await send('Page.navigate', { url: `${base}${pageRoutes[file] ?? `/${file}`}` });
+    await send('Page.navigate', { url });
     await loaded;
     await evaluate('document.fonts.ready.then(()=>true)');
     await wait(250);
   };
+  const navigate = file => navigateToUrl(`${base}${pageRoutes[file] ?? `/${file}`}`);
   const capture = async name => {
     const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
     const destination = path.join(output, `${name}.png`);
@@ -204,7 +217,7 @@ try {
       if (viewport.name === 'desktop') await checkFavicon(file);
       if (file === 'index.html' && viewport.name === 'desktop') {
         check('Home directs visitors to the start of the service form page', await evaluate(`
-          document.querySelector('[data-mg-label="maintenance_form_example"]').getAttribute('href') === 'dijital-servis-formu.html'`));
+          document.querySelector('[data-mg-label="maintenance_form_example"]').getAttribute('href') === '/dijital-servis-formu'`));
       }
       if (file === 'dijital-servis-formu.html' && viewport.name === 'desktop') {
         const sections = await evaluate(`Array.from(document.querySelectorAll('#service-navigation a'), link => ({
@@ -215,7 +228,7 @@ try {
         check('Service example and its PDF and demo actions appear in the first section', await evaluate(`
           document.querySelector('main > section:first-child')?.id === 'bakim-formu-ornegi' &&
           !!document.querySelector('#bakim-formu-ornegi a[download][href$="periyodik-bakim-servis-formu.pdf"]') &&
-          !!document.querySelector('#bakim-formu-ornegi a[href="demo/index.html"]')`));
+          !!document.querySelector('#bakim-formu-ornegi a[href="/demo/"]')`));
       }
       const initial = await evaluate(`(() => {
         const banner=document.getElementById('mgConsentBanner');
@@ -298,11 +311,14 @@ try {
         })()`);
         current.preservation = preservation;
         const expectedUrl = `${seoOrigin}${pageRoutes[file]}`;
-        if (sitemapUrls.has(expectedUrl)) {
-          const { title, description, canonical, ogTitle, ogUrl, ogImage, card, structured } = preservation.newMetadata;
-          check(`${file}: SEO and sharing metadata match the sitemap URL`, canonical === expectedUrl && ogUrl === canonical && title && ogTitle === title && description && ogImage?.startsWith(`${seoOrigin}/`) && card === 'summary_large_image' && structured.length > 0, preservation.newMetadata);
+        const { canonical, ...metadata } = preservation.newMetadata;
+        check(`${file}: public canonical URL is listed in the sitemap`, canonical === expectedUrl && sitemapUrls.has(expectedUrl), canonical);
+        if (preservation.oldMetadata.ogUrl || metadata.ogUrl) {
+          const { title, description, ogTitle, ogUrl, ogImage, card, structured } = metadata;
+          check(`${file}: SEO and sharing metadata match the sitemap URL`, ogUrl === expectedUrl && title && ogTitle === title && description && ogImage?.startsWith(`${seoOrigin}/`) && card === 'summary_large_image' && structured.length > 0, preservation.newMetadata);
         } else {
-          check(`${file}: SEO metadata preserved`, JSON.stringify(preservation.oldMetadata) === JSON.stringify(preservation.newMetadata), preservation);
+          const expectedMetadata = { ...preservation.oldMetadata, canonical: undefined };
+          check(`${file}: SEO metadata preserved`, JSON.stringify(expectedMetadata) === JSON.stringify(metadata), preservation);
         }
         check(`${file}: original form data preserved`, !preservation.missingControls.length, preservation.missingControls);
         check(`${file}: contact destinations preserved`, !preservation.missingContacts.length, preservation.missingContacts);
@@ -315,12 +331,12 @@ try {
             const url=new URL(link.getAttribute('href'),location.href);
             if(url.origin!==location.origin&&url.hostname!=='www.mgdijitalcozumler.com')continue;
             const pathname=decodeURIComponent(url.pathname);
-            const target=routes[pathname]??pathname.replace(/^\\/+/, '');
+            const target=routes[pathname];
             if(link.hasAttribute('download')){
               downloads.push(url.pathname);
               continue;
             }
-            if(!documents[target]){issues.push({href:link.getAttribute('href'),reason:'Missing HTML destination'});continue}
+            if(!documents[target]){issues.push({href:link.getAttribute('href'),reason:'Missing canonical HTML destination'});continue}
             if(url.hash){const doc=new DOMParser().parseFromString(documents[target],'text/html');if(!doc.getElementById(decodeURIComponent(url.hash.slice(1))))issues.push({href:link.getAttribute('href'),reason:'Missing fragment target'})}
           }return {issues,downloads};
         })()`);
@@ -335,18 +351,6 @@ try {
           }
         }
         check(`${file}: local links resolve`, !issues.length, issues);
-
-        const fileUrl = pathToFileURL(path.join(root, file));
-        const references = await evaluate(`Array.from(document.querySelectorAll('[href],[src]'), element => element.getAttribute('href') ?? element.getAttribute('src'))`);
-        const fileIssues = [];
-        for (const reference of new Set(references)) {
-          if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(reference)) continue;
-          try {
-            const target = fileURLToPath(new URL(reference, fileUrl));
-            if (!target.startsWith(`${root}${path.sep}`) || !(await fs.stat(target)).isFile()) fileIssues.push(reference);
-          } catch { fileIssues.push(reference); }
-        }
-        check(`${file}: linked pages and assets work in a direct file preview`, !fileIssues.length, fileIssues);
       }
       const menu = await evaluate(`(() => {const toggle=document.querySelector('[data-menu-toggle],#menuToggle');return toggle&&getComputedStyle(toggle).display!=='none'?{id:toggle.id,selector:toggle.id?'#'+toggle.id:'[data-menu-toggle]'}:null})()`);
       if (menu && viewport.name !== 'desktop') {
@@ -376,7 +380,7 @@ try {
         await click('#devices > :last-child .remove'); await click('#parts > :last-child .remove');
         check(`Demo ${viewport.name}: removes rows`, await evaluate(`document.getElementById('devices').children.length===${rows.devices}&&document.getElementById('parts').children.length===${rows.parts}`));
         if (viewport.name === 'desktop') {
-          const { x, y } = await evaluate(`(() => {const canvas=document.getElementById('techSig');canvas.scrollIntoView({block:'center'});const rect=canvas.getBoundingClientRect();return{x:rect.left+20,y:rect.top+30};})()`);
+          const { x, y } = await evaluate(`(() => {const canvas=document.getElementById('techSig');canvas.scrollIntoView({block:'center',behavior:'instant'});const rect=canvas.getBoundingClientRect();return{x:rect.left+20,y:rect.top+30};})()`);
           await send('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', buttons: 1, clickCount: 1 });
           await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: x + 37, y: y + 17, buttons: 1 });
           await send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: x + 37, y: y + 17, button: 'left', clickCount: 1 });
@@ -433,6 +437,23 @@ try {
   await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
   check('Demo with JavaScript disabled does not submit form values on Enter', await evaluate("location.pathname === '/demo/' && !location.search"));
   await send('Emulation.setScriptExecutionDisabled', { value: false });
+  current = undefined;
+  for (const file of pages) {
+    const fileUrl = pathToFileURL(path.join(root, file));
+    await navigateToUrl(fileUrl.href);
+    const references = await evaluate(`Array.from(document.querySelectorAll('[href],[src]'), element => element.getAttribute('href') ?? element.getAttribute('src'))`);
+    const fileIssues = [];
+    for (const reference of new Set(references)) {
+      const url = new URL(reference, fileUrl);
+      if (url.protocol !== 'file:') continue;
+      try {
+        const target = fileURLToPath(url);
+        if (!target.startsWith(`${root}${path.sep}`) || !(await fs.stat(target)).isFile()) fileIssues.push(reference);
+      } catch { fileIssues.push(reference); }
+    }
+    const opened = await evaluate(`location.href === ${JSON.stringify(fileUrl.href)} && !!document.querySelector('h1')`);
+    check(`${file}: linked pages and assets work in a direct file preview`, opened && !fileIssues.length, fileIssues);
+  }
   await send('Browser.close').catch(() => {});
 } catch (error) { check('Verification completed', false, error.stack); }
 finally {

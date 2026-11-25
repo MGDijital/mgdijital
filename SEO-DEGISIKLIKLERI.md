@@ -10,8 +10,9 @@ Bu paket, mevcut statik HTML sitenin görünümünü koruyarak temel teknik SEO 
 - `dijital-servis-formu.html` adlı özgün içerikli bir SEO sayfası eklendi. Sayfada form alanları, faydalar, kullanım alanları ve sık sorulan sorular bulunur.
 - Ana sayfadan yeni SEO sayfasına bağlamsal iç bağlantı eklendi.
 - Sosyal paylaşımlarda kullanılmak üzere 1200×630 boyutlarında `img/og-cover.png` üretildi.
-- Sayfa ve dosya bağlantıları, yerel önizlemede de çalışmaları için dosya konumuna göre göreli yazıldı. Canlı demo adresi `/demo/` olarak belirtilir.
-- Sitemap, canonical URL'lerle eşleştirildi ve yeni sayfa eklendi.
+- Site içi sayfa bağlantıları doğrudan tercih edilen adreslere gider. HTML dosyası diskten açıldığında tarayıcı bu bağlantıları yerel dosyalara uyarlar.
+- Sitemap, ana sayfa, servis formu örneği, iletişim, demo, KVKK, MG Analytics Center gizlilik politikası ve kullanım koşullarının canonical adreslerini listeler.
+- Servis formu sayfasının başlığı ve arama açıklaması, indirilebilir periyodik bakım formu örneğini öne çıkarır.
 - Gerçek LinkedIn adresi verilmediği için `[LINKEDIN]` yer tutucusu kaldırıldı.
 - İletişim kartlarının ilk HTML içeriğine gerçek e-posta, telefon ve WhatsApp bağlantıları eklendi; formun e-posta taslağı açtığına dair mevcut açıklama korundu.
 - Logo görsellerine açıklayıcı alt metin ve boyut nitelikleri eklendi.
@@ -19,19 +20,22 @@ Bu paket, mevcut statik HTML sitenin görünümünü koruyarak temel teknik SEO 
 
 ## Yayına alma kontrol listesi
 
-1. Mevcut yayınlama yönteminizle HTML dosyalarını, `404.html`, `favicon.ico`, `favicon.png` dosyalarını ve `css/`, `js/`, `img/`, `demo/`, `ornekler/` klasörlerini birlikte dağıtın. Git ile yayınlıyorsanız yeni dosyaları da commit’e dahil edin.
+1. Mevcut yayınlama yönteminizle HTML dosyalarını, `robots.txt`, `sitemap.xml`, `favicon.ico`, `favicon.png` dosyalarını ve `css/`, `js/`, `img/`, `demo/`, `ornekler/` klasörlerini birlikte dağıtın.
 2. Aşağıdaki sayfaların yayında açıldığını test edin:
    - `https://www.mgdijitalcozumler.com/`
    - `https://www.mgdijitalcozumler.com/dijital-servis-formu`
    - `https://www.mgdijitalcozumler.com/iletisim`
    - `https://www.mgdijitalcozumler.com/demo/`
+   - `https://www.mgdijitalcozumler.com/kvkk-aydinlatma-metni`
+   - `https://www.mgdijitalcozumler.com/analytics-privacy`
+   - `https://www.mgdijitalcozumler.com/analytics-terms`
    - `https://www.mgdijitalcozumler.com/ornekler/periyodik-bakim-servis-formu.pdf`
-3. `https://www.mgdijitalcozumler.com/robots.txt` ve `https://www.mgdijitalcozumler.com/sitemap.xml` dosyalarını kontrol edin.
-4. Google Search Console'da sitemap'i gönderin; ana sayfa ve yeni içerik sayfası için URL Denetleme aracından dizine eklenmesini isteyin.
+3. `https://www.mgdijitalcozumler.com/robots.txt` dosyasının sitemap'i gösterdiğini, `https://www.mgdijitalcozumler.com/sitemap.xml` dosyasının ve içindeki adreslerin yönlendirme olmadan HTTP 200 döndüğünü kontrol edin. `lastmod` tarihini yalnızca ilgili sayfada önemli bir değişiklik yayımlandığında güncelleyin.
+4. Google Search Console'da `https://www.mgdijitalcozumler.com/` URL ön eki mülkünü veya `mgdijitalcozumler.com` alan adı mülkünü seçin. Site Haritaları raporuna `https://www.mgdijitalcozumler.com/sitemap.xml` adresini gönderin. URL Denetleme aracında ana sayfa ve servis formu örneğinin `www` adreslerini denetleyin. [Search Console Site Haritaları yardımı](https://support.google.com/webmasters/answer/7451001?hl=tr)
 5. Google'ın sayfaları dizine eklemesi ve aramalardaki performansı göstermesi zaman alabilir. Bu dosyalar sıralama garantisi vermez.
 
 ## Dikkat edilmesi gerekenler
 
-- Canonical adresler `https://www.mgdijitalcozumler.com` alan adını esas alır. Yayında alan adının `www` ve `www` olmayan sürümlerinin tek bir tercih edilen sürüme yönlendirildiğini kontrol edin.
+- Aramaya açık site `https://www.mgdijitalcozumler.com/` adresinde yayınlanır. `https://mgdijitalcozumler.com/` ayrı bir “Yakında” sayfasına gider ve taramayı engeller.
 - Mevcut form demosu tarayıcının yazdırma penceresi üzerinden PDF kaydını gösterir. Bu paket, arka uçta e-posta gönderimi, form veritabanı kaydı veya hukuken geçerli elektronik imza altyapısı eklemez.
 - Yeni sayfadaki sektör ve mevzuat açıklamaları genel bilgilendirme amaçlıdır; sektör bazındaki zorunlu kayıt/imza koşulları ayrıca doğrulanmalıdır.
