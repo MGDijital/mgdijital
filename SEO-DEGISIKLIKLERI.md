@@ -39,3 +39,16 @@ Bu paket, mevcut statik HTML sitenin görünümünü koruyarak temel teknik SEO 
 - Aramaya açık site `https://www.mgdijitalcozumler.com/` adresinde yayınlanır. `https://mgdijitalcozumler.com/` ayrı bir “Yakında” sayfasına gider ve taramayı engeller.
 - Mevcut form demosu tarayıcının yazdırma penceresi üzerinden PDF kaydını gösterir. Bu paket, arka uçta e-posta gönderimi, form veritabanı kaydı veya hukuken geçerli elektronik imza altyapısı eklemez.
 - Yeni sayfadaki sektör ve mevzuat açıklamaları genel bilgilendirme amaçlıdır; sektör bazındaki zorunlu kayıt/imza koşulları ayrıca doğrulanmalıdır.
+
+## 3 Aralık 2026 güncellemesi
+
+- Ana sayfa başlığı ve açıklaması "dijital servis formu programı" aramasına göre güncellendi; `max-image-preview:large` eklendi.
+- Ana sayfaya görünür bir SSS bölümü (`#sss`) ve aynı içerikle `FAQPage` yapısal verisi eklendi. `Organization` (logo, iletişim noktası, kurucu), `WebPage` ve `SoftwareApplication` düğümleri eklendi.
+- Servis formu sayfasına `FAQPage` ve PDF örneği için `associatedMedia`; iletişim ve demo sayfalarına `BreadcrumbList`; KVKK sayfasına `WebPage` yapısal verisi eklendi. Eksik Open Graph/Twitter etiketleri tamamlandı.
+- Altbilgilere servis formu örneği, canlı demo, iletişim ve KVKK iç bağlantıları eklendi.
+- Başlıktaki logo yalnızca simgeye kırpıldı (`img/logo-mark.webp`, 5 KB); yapısal veri için kenarları kırpılmış tam logo `img/logo-full.png` eklendi. `apple-touch-icon.png` eklendi.
+- Analitik izin listesine eksik etiketler eklendi; servis formu sayfasındaki tıklamalar ve PDF indirmeleri artık ölçülüyor. Demo eylemleri çift sayılmıyor. Onay geri alınınca `_ga` çerezleri siliniyor.
+- Satır içi scriptler `js/contact.js` ve `js/demo.js` dosyalarına taşındı; `_headers` ile güvenlik başlıkları (CSP, HSTS vb.) tanımlandı.
+- KVKK metnine web sitesi analitiği ve çerezler bölümü eklendi, taslak cümleler kaldırıldı. Yayından önce bir hukukçuya kontrol ettirilmesi önerilir.
+- `img/logo1.jpg` hiçbir sayfada kullanılmıyor; silinebilir.
+- `https://mgdijitalcozumler.com/` adresi Cloudflare'de Redirect Rule ile `https://www.mgdijitalcozumler.com/` adresine 301 yönlendirilmeli.

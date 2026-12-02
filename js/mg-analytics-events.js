@@ -69,8 +69,30 @@
         "footer_contact",
         "footer_email",
         "home_breadcrumb",
+        "maintenance_form_example",
+        "maintenance_form_pdf",
+        "service_breadcrumb_home",
+        "service_cta_contact",
+        "service_example_nav",
+        "service_faq_nav",
+        "service_features_nav",
+        "service_sectors_nav",
+        "service_steps_nav",
+        "service_header_contact",
+        "service_hero_demo",
+        "service_footer_home",
+        "service_footer_demo",
+        "service_footer_contact",
+        "service_footer_email",
+        "service_footer_privacy",
+        "contact_page",
+        "analytics_privacy",
+        "analytics_terms",
+        "faq",
 
         // Demo sayfasi
+        "demo_home_logo",
+        "demo_return_home",
         "demo_add_device",
         "demo_remove_device",
         "demo_add_part",
@@ -109,6 +131,7 @@
         "sectors",
         "developer",
         "contact_cta",
+        "faq",
 
         // Iletisim
         "contact_hero",
@@ -116,6 +139,13 @@
         "demo_methods",
 
         // Urun tanitim
+        "service_hero",
+        "service_definition",
+        "service_steps",
+        "service_sectors",
+        "service_faq",
+        "service_cta",
+
         "product_hero",
         "product_intro",
         "product_benefits",
@@ -275,10 +305,35 @@
     // 6. GOOGLE ANALYTICS INITIALIZATION
     // ============================================
 
+    // Onay geri alindiginda Google Analytics cerezlerini siler.
+    function clearAnalyticsCookies() {
+        const names = document.cookie
+            .split(";")
+            .map((cookie) => cookie.split("=")[0].trim())
+            .filter((name) => /^(_ga|_ga_.+|_gid|_gat(_.+)?)$/.test(name));
+
+        if (names.length === 0) return;
+
+        const parts = window.location.hostname.split(".");
+        const domains = [""];
+
+        for (let i = 0; i < parts.length - 1; i++) {
+            domains.push("; domain=." + parts.slice(i).join("."));
+        }
+
+        names.forEach((name) => {
+            domains.forEach((domain) => {
+                document.cookie =
+                    name + "=; Max-Age=0; path=/" + domain + "; SameSite=Lax";
+            });
+        });
+    }
+
     function enableAnalytics() {
         if (enabled) return;
 
         enabled = true;
+        window["ga-disable-" + CONFIG.GA_ID] = false;
 
         if (!gaLoaded) {
             gaLoaded = true;
@@ -330,6 +385,7 @@
 
     function rejectAnalytics() {
         enabled = false;
+        window["ga-disable-" + CONFIG.GA_ID] = true;
 
         if (sectionObserver) {
             sectionObserver.disconnect();
@@ -344,6 +400,8 @@
                 ad_personalization: "denied"
             });
         }
+
+        clearAnalyticsCookies();
 
         debug("Analytics reddedildi");
     }
@@ -449,6 +507,11 @@
         );
 
         if (!EVENT_NAMES.has(eventName)) {
+            return;
+        }
+
+        // Demo eylemleri asagidaki ozel dinleyicilerle bir kez olculur.
+        if (eventName === "mg_demo_action") {
             return;
         }
 

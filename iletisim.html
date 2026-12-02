@@ -1,5 +1,5 @@
-<!-- MG Dijital | Iletisim sayfasi - consent-gated GA4 -->
 <!DOCTYPE html>
+<!-- MG Dijital | İletişim sayfası - GA4 yalnızca izinle yüklenir -->
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
@@ -10,6 +10,7 @@
     <link rel="canonical" href="https://www.mgdijitalcozumler.com/iletisim">
     <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="16x16 32x32 48x48">
     <link rel="icon" type="image/png" href="favicon.png" sizes="96x96">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="tr_TR">
     <meta property="og:site_name" content="MG Dijital">
@@ -17,18 +18,37 @@
     <meta property="og:description" content="MG Dijital hakkında bilgi alın ve teknik servis dijital form çözümü için e-posta veya WhatsApp üzerinden demo talep edin.">
     <meta property="og:url" content="https://www.mgdijitalcozumler.com/iletisim">
     <meta property="og:image" content="https://www.mgdijitalcozumler.com/img/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="MG Dijital, teknik servis formlarını dijitale taşıma çözümü">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="İletişim ve Demo Talebi | MG Dijital">
+    <meta name="twitter:description" content="MG Dijital hakkında bilgi alın ve teknik servis dijital form çözümü için e-posta veya WhatsApp üzerinden demo talep edin.">
+    <meta name="twitter:image" content="https://www.mgdijitalcozumler.com/img/og-cover.png">
     <script type="application/ld+json">
         {
             "@context": "https://schema.org",
-            "@type": "ContactPage",
-            "@id": "https://www.mgdijitalcozumler.com/iletisim#webpage",
-            "url": "https://www.mgdijitalcozumler.com/iletisim",
-            "name": "İletişim ve Demo Talebi | MG Dijital",
-            "inLanguage": "tr-TR",
-            "isPartOf": { "@id": "https://www.mgdijitalcozumler.com/#website" },
-            "about": { "@id": "https://www.mgdijitalcozumler.com/#organization" }
+            "@graph": [
+                {
+                    "@type": "ContactPage",
+                    "@id": "https://www.mgdijitalcozumler.com/iletisim#webpage",
+                    "url": "https://www.mgdijitalcozumler.com/iletisim",
+                    "name": "İletişim ve Demo Talebi | MG Dijital",
+                    "description": "MG Dijital hakkında bilgi alın ve teknik servis dijital form çözümü için e-posta veya WhatsApp üzerinden demo talep edin.",
+                    "inLanguage": "tr-TR",
+                    "isPartOf": { "@id": "https://www.mgdijitalcozumler.com/#website" },
+                    "about": { "@id": "https://www.mgdijitalcozumler.com/#organization" },
+                    "breadcrumb": { "@id": "https://www.mgdijitalcozumler.com/iletisim#breadcrumb" }
+                },
+                {
+                    "@type": "BreadcrumbList",
+                    "@id": "https://www.mgdijitalcozumler.com/iletisim#breadcrumb",
+                    "itemListElement": [
+                        { "@type": "ListItem", "position": 1, "name": "Ana sayfa", "item": "https://www.mgdijitalcozumler.com/" },
+                        { "@type": "ListItem", "position": 2, "name": "İletişim", "item": "https://www.mgdijitalcozumler.com/iletisim" }
+                    ]
+                }
+            ]
         }
     </script>
 
@@ -51,7 +71,7 @@
             margin: 0;
             background: var(--bg);
             color: var(--ink);
-            font: 15px 'DM Sans', sans-serif;
+            font: 15px var(--body, system-ui), sans-serif;
         }
 
         a { color: inherit; }
@@ -91,7 +111,7 @@
         }
 
         .hero h1 {
-            font: 800 clamp(30px, 4vw, 44px) Manrope;
+            font: 800 clamp(30px, 4vw, 44px) var(--body, system-ui);
             margin: 11px 0;
         }
 
@@ -121,7 +141,7 @@
             min-width: 0;
         }
 
-        .panel h2 { font: 700 18px Manrope; margin: 0 0 7px; }
+        .panel h2 { font: 700 18px var(--body, system-ui); margin: 0 0 7px; }
 
         .intro {
             color: var(--muted);
@@ -244,7 +264,7 @@
         .step span {
             display: block;
             color: #3778f6;
-            font: 800 11px Manrope;
+            font: 800 11px var(--body, system-ui);
             margin-bottom: 5px;
         }
 
@@ -308,7 +328,7 @@
 <header class="nav">
     <div class="wrap navin">
         <a class="brand" href="/" data-mg-event="mg_nav_click" data-mg-label="home_logo" data-mg-placement="header">
-            <img src="img/logo.png" alt="" class="site-logo" width="500" height="500">
+            <img src="img/logo-mark.webp" alt="" class="site-logo" width="64" height="64" decoding="async">
             <span class="brand-name"><strong>MG Dijital</strong><small>TASARIM VE WEB ÇÖZÜMLERİ</small></span>
         </a>
         <a class="back" href="/" data-mg-event="mg_nav_click" data-mg-label="return_home" data-mg-placement="header">← Ana sayfaya dön</a>
@@ -396,46 +416,23 @@
 
 <footer class="footer">
     <div class="wrap footerin">
-        <span>© <span id="year">2026</span> MG Dijital Tasarım ve Web Çözümleri <button type="button" class="mg-consent-settings" id="mgConsentSettings">Analitik tercihleri</button></span>
-        <span><a href="/kvkk-aydinlatma-metni" data-mg-event="mg_privacy_click" data-mg-label="privacy_policy" data-mg-placement="footer">KVKK Aydınlatma Metni</a></span>
-        <a href="/" data-mg-event="mg_nav_click" data-mg-label="return_home" data-mg-placement="footer">Ana sayfaya dön</a>
+        <span class="footer-copy">© <span id="year">2026</span> MG Dijital Tasarım ve Web Çözümleri</span>
+        <nav class="footer-nav" aria-label="Alt menü">
+            <a href="/" data-mg-event="mg_nav_click" data-mg-label="return_home" data-mg-placement="footer">Ana sayfa</a>
+            <a href="/dijital-servis-formu" data-mg-event="mg_nav_click" data-mg-label="maintenance_form_example" data-mg-placement="footer">Servis formu örneği</a>
+            <a href="/demo/" data-mg-event="mg_demo_click" data-mg-label="live_demo" data-mg-placement="footer">Canlı demo</a>
+            <a href="/kvkk-aydinlatma-metni" data-mg-event="mg_privacy_click" data-mg-label="privacy_policy" data-mg-placement="footer">KVKK Aydınlatma Metni</a>
+            <button type="button" class="mg-consent-settings" id="mgConsentSettings">Analitik tercihleri</button>
+        </nav>
     </div>
 </footer>
 
-<script>
-    (() => {
-        'use strict';
-
-        const email = 'info@mgdijitalcozumler.com';
-        const whatsapp = '905342490642';
-        const subject = 'MG Dijital demo talebi';
-        const message = [
-            'Merhaba,',
-            '',
-            'MG Dijital çözümünüz hakkında bilgi almak ve demo talep etmek istiyorum.',
-            '',
-            'Firma:',
-            'Faaliyet alanı:',
-            'İlgilendiğim konu:',
-            '',
-            'Teşekkürler.'
-        ].join('\n');
-
-        const emailCta = document.getElementById('emailCta');
-        const whatsappCta = document.getElementById('whatsappCta');
-
-        emailCta.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
-        whatsappCta.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
-
-        const yearElement = document.getElementById('year');
-        if (yearElement) yearElement.textContent = new Date().getFullYear();
-    })();
-</script>
+<script src="js/contact.js" defer></script>
 
 <!-- GA4 sadece analitik izni sonrasinda yuklenir. -->
 <div class="mg-consent" id="mgConsentBanner" role="region" aria-label="Analitik çerez tercihleri" hidden>
     <strong>Analitik tercihleri</strong>
-    <p>Onay verirseniz Google Analytics ile anonimleştirilmiş sayfa ve buton etkileşimlerini ölçeriz. Reddetmeniz siteyi kullanmanızı engellemez. Tercihinizi "Analitik tercihleri" bağlantısından değiştirebilirsiniz.</p>
+    <p>Onay verirseniz Google Analytics ile sayfa ve buton etkileşimlerini toplu istatistikler için ölçeriz. Reddetmeniz siteyi kullanmanızı engellemez. Tercihinizi "Analitik tercihleri" bağlantısından değiştirebilirsiniz.</p>
     <div class="mg-consent-actions">
         <button type="button" data-mg-consent="reject">Yalnızca gerekli</button>
         <button type="button" data-mg-consent="accept">Analitiğe izin ver</button>

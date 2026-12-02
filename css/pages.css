@@ -60,13 +60,14 @@
   background: var(--surface);
   border-top: 1px solid var(--line);
   padding: 28px 0;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .page-contact .footer a, .page-service .footer a, .page-kvkk .footer a { display: inline-flex; align-items: center; min-height: var(--target); color: var(--ink); }
 .page-contact .footer a:hover, .page-service .footer a:hover, .page-kvkk .footer a:hover { color: var(--blue); }
 .page-contact .footerin { align-items: center; flex-wrap: wrap; gap: 16px 28px; }
-.page-contact .footerin > span:first-child { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.page-contact .footer-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; }
+.page-contact .footer-nav .mg-consent-settings { font-size: 13px; }
 
 /* Contact: clear channel choices, then an equally visible demo invitation. */
 .page-contact .hero { padding: 84px 0 52px; text-align: center; }
@@ -102,7 +103,7 @@
 .page-contact .steps-note { gap: 14px; margin: 30px 0 0; }
 .page-contact .step { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 15px 0 0; }
 .page-contact .step span { font: 600 12px var(--page-font); color: var(--blue); margin-bottom: 9px; }
-.page-contact .step strong { color: var(--ink); font-size: 12px; line-height: 1.55; font-weight: 500; }
+.page-contact .step strong { color: var(--ink); font-size: 13px; line-height: 1.5; font-weight: 500; }
 .page-contact .privacy-note { margin-top: 28px; padding: 18px 20px; background: var(--surface); border: 0; border-radius: 14px; color: var(--muted); font-size: .85rem; line-height: 1.65; }
 .page-contact .privacy-note strong { color: var(--ink); font-weight: 600; }
 .page-contact .privacy-note a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
@@ -192,7 +193,8 @@
 .page-legal .document strong { color: var(--ink); font-weight: 600; }
 .page-legal .document a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 .page-legal a:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
-.page-legal .updated { color: var(--muted); font-size: 12px; padding-bottom: 25px; margin-bottom: 28px; border-bottom: 1px solid var(--line); }
+.page-legal .document code { padding: .1em .35em; border-radius: 6px; background: var(--surface); font: .9em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.page-legal .updated { color: var(--muted); font-size: 13px; padding-bottom: 25px; margin-bottom: 28px; border-bottom: 1px solid var(--line); }
 .page-legal .notice { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; color: var(--muted); font-size: 14px; line-height: 1.8; margin: 24px 0; }
 .page-kvkk .contact { gap: 12px; margin: 22px 0 0; }
 .page-kvkk .contact a, .page-kvkk .contact div { padding: 19px; border: 1px solid var(--line); border-radius: 13px; text-decoration: none; }
@@ -228,6 +230,7 @@
   .page-contact .hero h1 { margin: 14px 0 20px; }
   .page-contact .hero p { font-size: 16px; }
   .page-contact .contact-grid { grid-template-columns: 1fr; gap: 18px; }
+  .page-contact .footerin { align-items: flex-start; }
   .page-contact .panel { padding: 28px; }
   .page-contact .main { padding-bottom: 56px; }
   .page-legal .hero { padding: 48px 0 32px; }
@@ -252,7 +255,7 @@
   .page-contact .cta-text strong { font-size: .9rem; }
   .page-contact .cta-text small { font-size: .78rem; }
   .page-contact .steps-note { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .page-contact .step strong { font-size: 11px; }
+  .page-contact .step strong { font-size: 12px; }
   .page-legal .hero h1 { font-size: 2.25rem; }
   .page-legal .notice { padding: 18px; font-size: 13px; }
   .page-analytics-legal .legal-brand { gap: 12px; min-height: 68px; }
