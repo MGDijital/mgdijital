@@ -52,3 +52,4 @@ Bu paket, mevcut statik HTML sitenin görünümünü koruyarak temel teknik SEO 
 - KVKK metnine web sitesi analitiği ve çerezler bölümü eklendi, taslak cümleler kaldırıldı. Yayından önce bir hukukçuya kontrol ettirilmesi önerilir.
 - `img/logo1.jpg` hiçbir sayfada kullanılmıyor; silinebilir.
 - `https://mgdijitalcozumler.com/` adresi Cloudflare'de Redirect Rule ile `https://www.mgdijitalcozumler.com/` adresine 301 yönlendirilmeli.
+- CSS ve JS bağlantılarına `?v=20261203` sürüm eki eklendi. Bu dosyalardan birini değiştirdiğinizde HTML'deki `?v=` değerini de yeni tarihle güncelleyin; aksi hâlde tarayıcılar ve Cloudflare eski dosyayı önbellekten gösterebilir.
