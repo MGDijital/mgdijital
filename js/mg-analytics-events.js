@@ -90,6 +90,28 @@
         "analytics_terms",
         "faq",
 
+        // Cozumler ve servis cagri yonetimi
+        "solutions",
+        "solutions_form",
+        "solutions_dispatch",
+        "dispatch_page",
+        "dispatch_breadcrumb_home",
+        "dispatch_nav_features",
+        "dispatch_nav_steps",
+        "dispatch_nav_sectors",
+        "dispatch_nav_faq",
+        "dispatch_header_contact",
+        "dispatch_hero_contact",
+        "dispatch_hero_steps",
+        "dispatch_form_link",
+        "dispatch_cta_contact",
+        "dispatch_footer_home",
+        "dispatch_footer_form",
+        "dispatch_footer_demo",
+        "dispatch_footer_contact",
+        "dispatch_footer_privacy",
+        "service_dispatch_link",
+
         // Demo sayfasi
         "demo_home_logo",
         "demo_return_home",
@@ -132,6 +154,14 @@
         "developer",
         "contact_cta",
         "faq",
+        "solutions",
+        "dispatch_hero",
+        "dispatch_features",
+        "dispatch_steps",
+        "dispatch_sectors",
+        "dispatch_custom",
+        "dispatch_faq",
+        "dispatch_cta",
 
         // Iletisim
         "contact_hero",
