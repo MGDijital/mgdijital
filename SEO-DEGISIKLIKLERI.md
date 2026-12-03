@@ -53,3 +53,10 @@ Bu paket, mevcut statik HTML sitenin görünümünü koruyarak temel teknik SEO 
 - `img/logo1.jpg` hiçbir sayfada kullanılmıyor; silinebilir.
 - `https://mgdijitalcozumler.com/` adresi Cloudflare'de Redirect Rule ile `https://www.mgdijitalcozumler.com/` adresine 301 yönlendirilmeli.
 - CSS ve JS bağlantılarına `?v=20261203` sürüm eki eklendi. Bu dosyalardan birini değiştirdiğinizde HTML'deki `?v=` değerini de yeni tarihle güncelleyin; aksi hâlde tarayıcılar ve Cloudflare eski dosyayı önbellekten gösterebilir.
+
+## 3 Aralık 2026 — Çözümler yapısı
+
+- Yeni sayfa: `/servis-cagri-yonetimi` (servis çağrısı açma, teknisyen atama, durum takibi, bildirim). Sayfada temsili çağrı paneli, `Service`, `BreadcrumbList` ve `FAQPage` yapısal verisi bulunur; site haritasına eklendi.
+- Ana sayfaya iki kartlı "Çözümler" bölümü (`#cozumler`) eklendi; başlık "Dijital Servis Formu ve Servis Çağrı Yönetimi" oldu. Organizasyon verisine iki çözümü listeleyen `hasOfferCatalog` eklendi.
+- İletişim, servis formu ve KVKK sayfalarından yeni sayfaya iç bağlantı verildi; yeni etiketler analitik izin listesine eklendi.
+- CSS/JS sürüm eki `?v=20261203b` olarak güncellendi.

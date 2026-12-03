@@ -162,6 +162,48 @@
 .page-service .footerin, .page-service .footerlinks { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 .page-service .footerin { justify-content: space-between; }
 
+/* Service call management: same page system, with a representative dispatch board. */
+.page-service .service-section p a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.page-dispatch .service-section-head .eyebrow { margin-bottom: 12px; }
+.page-dispatch .dispatch-preview { min-width: 0; margin: 0; }
+.page-dispatch .dispatch-board { position: relative; padding: clamp(1.1rem, 3vw, 1.6rem); border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); box-shadow: var(--shadow); }
+.page-dispatch .dispatch-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.page-dispatch .dispatch-head small { display: block; margin-bottom: 2px; color: var(--muted); font-size: .68rem; font-weight: 600; letter-spacing: .1em; }
+.page-dispatch .dispatch-head strong { font-size: 1.15rem; font-weight: 650; letter-spacing: -.03em; }
+.page-dispatch .dispatch-count { padding: 5px 11px; border-radius: 999px; background: var(--ice); color: var(--blue); font-size: .75rem; font-weight: 600; white-space: nowrap; }
+.page-dispatch .dispatch-list { margin: 0; padding: 0; list-style: none; }
+.page-dispatch .dispatch-list li { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #eef1f5; font-size: .82rem; }
+.page-dispatch .dispatch-list li:last-child { border-bottom: 0; }
+.page-dispatch .dispatch-id { color: var(--muted); font-size: .74rem; font-variant-numeric: tabular-nums; }
+.page-dispatch .dispatch-job { min-width: 0; }
+.page-dispatch .dispatch-job b { display: block; overflow: hidden; color: var(--ink); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.page-dispatch .dispatch-job small { display: block; color: var(--muted); font-size: .74rem; }
+.page-dispatch .dispatch-tech { color: var(--ink); font-size: .78rem; white-space: nowrap; }
+.page-dispatch .dispatch-tech.is-empty { color: var(--muted); font-style: italic; }
+.page-dispatch .status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: .72rem; font-weight: 600; white-space: nowrap; }
+.page-dispatch .status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.page-dispatch .status-waiting { background: #fbf3e6; color: #8a5a17; }
+.page-dispatch .status-assigned { background: var(--ice); color: var(--blue); }
+.page-dispatch .status-route { background: #e7e8ff; color: #4547bb; }
+.page-dispatch .status-done { background: var(--mint-surface); color: var(--green); }
+.page-dispatch .dispatch-toast { position: absolute; right: -18px; bottom: -26px; display: flex; align-items: center; gap: 11px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 16px; background: #fffffff5; box-shadow: 0 12px 40px #10243a14; }
+.page-dispatch .toast-icon { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--green); color: var(--white); font-size: .8rem; }
+.page-dispatch .dispatch-toast b { display: block; font-size: .78rem; font-weight: 600; }
+.page-dispatch .dispatch-toast small { display: block; color: var(--muted); font-size: .72rem; }
+.page-dispatch .dispatch-preview figcaption { margin-top: 44px; color: var(--muted); font-size: .75rem; text-align: center; }
+.page-dispatch .dispatch-icon { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 18px; border-radius: 12px; background: var(--mint-surface); color: var(--green); }
+.page-dispatch .dispatch-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 1100px) {
+  .page-dispatch .dispatch-toast { right: 12px; }
+}
+@media (max-width: 480px) {
+  .page-dispatch .dispatch-list li { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "job status"; }
+  .page-dispatch .dispatch-job { grid-area: job; }
+  .page-dispatch .status { grid-area: status; }
+  .page-dispatch .dispatch-id, .page-dispatch .dispatch-tech { display: none; }
+  .page-dispatch .dispatch-toast { right: 10px; left: 10px; bottom: -30px; }
+}
+
 @media (max-width: 840px) {
   .page-service .service-hero-grid { grid-template-columns: 1fr; }
   .page-service .service-grid-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
