@@ -22,7 +22,6 @@
       panel.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
-      toggle.textContent = open ? '×' : '☰';
       if (restoreFocus) toggle.focus();
     };
     toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
