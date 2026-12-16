@@ -31,7 +31,7 @@
         const remove = document.createElement('button');
         remove.type = 'button';
         remove.className = 'remove';
-        remove.textContent = '×';
+        remove.innerHTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
         remove.setAttribute('aria-label', 'Satırı sil');
         remove.dataset.mgEvent = 'mg_demo_action';
         remove.dataset.mgLabel = rowClass === 'device' ? 'demo_remove_device' : 'demo_remove_part';
