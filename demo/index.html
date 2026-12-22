@@ -50,7 +50,7 @@
         }
     </script>
     <link rel="stylesheet" href="../css/design-system.css?v=20261216">
-    <link rel="stylesheet" href="../css/demo.css?v=20261216">
+    <link rel="stylesheet" href="../css/demo.css?v=20261222">
     <script src="../js/site-ui.js?v=20261216" defer></script>
 </head>
 <body class="mg-demo">
@@ -65,12 +65,12 @@
     </div>
 </header>
 <section class="hero" data-mg-section="demo_hero"><div class="wrap"><div><div class="eyebrow">İnteraktif ürün demosu</div><h1>Bakım servis formu</h1><p>Sahada servis formunun nasıl doldurulduğunu deneyin. Örnek bilgileri düzenleyin, imzaları ekleyin ve tamamlanan formu yazdırma ekranından PDF olarak kaydedin.</p></div><span class="demo-tag">Örnek firma · Demo verileri</span></div></section>
-<main id="demo-main" tabindex="-1" class="wrap main" data-mg-section="demo_form"><div class="notice">Bu ekran örnek amaçlıdır. Girdiğiniz bilgiler sunucuya gönderilmez veya kaydedilmez.</div>
+<main id="demo-main" tabindex="-1" class="wrap main" data-mg-section="demo_form"><div class="view-switch" role="group" aria-label="Demo ekranı"><button type="button" class="btn secondary" id="viewNew" aria-pressed="true" disabled data-mg-event="mg_demo_click" data-mg-label="demo_view_new" data-mg-placement="demo">Yeni form</button><button type="button" class="btn secondary" id="viewHistory" aria-pressed="false" disabled data-mg-event="mg_demo_click" data-mg-label="demo_view_history" data-mg-placement="demo">Geçmiş kayıtlar</button></div><div class="notice">Bu ekran örnek amaçlıdır. Girdiğiniz bilgiler sunucuya gönderilmez veya kaydedilmez.</div>
     <noscript><p class="notice">Demo formunu ve PDF oluşturmayı kullanmak için JavaScript’i etkinleştirin.</p></noscript>
     <form id="serviceForm">
         <section class="form-card" data-mg-section="demo_customer_info"><div class="card-head"><h2><span class="section-number">01</span> · Servis ve müşteri bilgileri</h2><span>Form No: <b id="formNo"></b></span></div><div class="card-body grid">
             <div class="field"><label for="demo-firma">Firma</label><input id="demo-firma" name="firma" autocomplete="organization" value="Örnek Tesis Yönetimi A.Ş." required></div><div class="field"><label for="demo-tarih">Servis tarihi</label><input id="demo-tarih" name="tarih" type="date" required></div>
-            <div class="field"><label for="demo-adres">Servis adresi</label><input id="demo-adres" name="adres" autocomplete="street-address" value="Maslak Mah. Büyükdere Cad. No: 245, Sarıyer / İstanbul"></div><div class="field"><label for="demo-telefon">Telefon</label><input id="demo-telefon" name="telefon" type="tel" autocomplete="tel" value="0212 555 01 48"></div>
+            <div class="field"><label for="demo-adres">Servis adresi</label><input id="demo-adres" name="adres" autocomplete="street-address" value="Maslak Mah. Büyükdere Cad. No: 245, Sarıyer / İstanbul"></div><div class="field"><label for="demo-telefon">Telefon</label><input id="demo-telefon" name="telefon" type="tel" autocomplete="tel" value="0000 000 00 00"></div>
             <div class="field"><label for="demo-yetkili">Yetkili kişi</label><input id="demo-yetkili" name="yetkili" value="Mert Yılmaz" required></div><div class="field"><label for="demo-teknisyen">Teknisyen</label><input id="demo-teknisyen" name="teknisyen" value="Ahmet Demir" required></div>
             <div class="field full"><label id="service-type-label">Hizmet türü</label><div class="checks" role="group" aria-labelledby="service-type-label"><label class="check"><input type="checkbox" name="hizmet" value="Periyodik bakım" checked> Periyodik bakım</label><label class="check"><input type="checkbox" name="hizmet" value="Arıza"> Arıza</label><label class="check"><input type="checkbox" name="hizmet" value="Onarım"> Onarım</label><label class="check"><input type="checkbox" name="hizmet" value="Keşif"> Keşif</label></div></div>
         </div></section>
@@ -82,8 +82,26 @@
             <div class="field"><label for="demo-odeme">Ödeme / fatura bilgisi</label><select id="demo-odeme" name="odeme"><option>Bilgi verilmedi</option><option>Faturalandırılacak</option><option>Ödeme alındı</option><option>Garanti kapsamında</option></select></div><div class="field"><label for="demo-sonraki">Sonraki bakım önerisi</label><input id="demo-sonraki" name="sonraki" value="6 ay içinde periyodik kontrol önerilir"></div>
         </div></section>
         <section class="form-card" data-mg-section="demo_signatures"><div class="card-head"><h2><span class="section-number">04</span> · İmzalar</h2><span id="signature-help">İmza alanına dokunarak veya fareyle çizin</span></div><div class="card-body sig-grid"><div class="sig-box"><div class="sig-label" id="tech-signature-label">Teknisyen imzası · <span id="techName">Ahmet Demir</span></div><canvas class="sig-canvas" id="techSig" aria-describedby="signature-help" aria-labelledby="tech-signature-label"></canvas><div class="sig-tools"><span></span><button type="button" data-clear="techSig" data-mg-event="mg_demo_action" data-mg-label="demo_clear_technician_signature" data-mg-placement="form">Temizle</button></div></div><div class="sig-box"><div class="sig-label" id="client-signature-label">Müşteri yetkilisi imzası · <span id="clientName">Mert Yılmaz</span></div><canvas class="sig-canvas" id="clientSig" aria-describedby="signature-help" aria-labelledby="client-signature-label"></canvas><div class="sig-tools"><span></span><button type="button" data-clear="clientSig" data-mg-event="mg_demo_action" data-mg-label="demo_clear_customer_signature" data-mg-placement="form">Temizle</button></div></div></div><div class="success" id="successMsg" role="status" aria-live="polite">Formunuz hazır. Yazdırma penceresinde “PDF olarak kaydet” seçeneğini kullanabilirsiniz.</div><div class="actions"><button class="btn secondary" type="reset" data-mg-event="mg_demo_action" data-mg-label="demo_reset_form" data-mg-placement="form">Formu sıfırla</button><button class="btn primary" id="demo-submit" type="submit" disabled>Formu tamamla ve PDF oluştur <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button></div></section>
-    </form><div class="footer">MG Dijital · Saha servis süreçleri için dijital form, imza ve raporlama<br><button type="button" class="mg-consent-settings" id="mgConsentSettings">Analitik tercihleri</button></div></main><div id="printPreview"></div>
-<script src="../js/demo.js?v=20261216" defer></script>
+    </form>
+    <section class="form-card" id="historyView" data-mg-section="demo_history" hidden><div class="card-head"><h2>Geçen ayın formunu bulun, yeniden gönderin</h2><div><span class="demo-tag">Örnek veri</span></div></div><div class="card-body">
+        <p class="history-lead">Müşteri “geçen sefer ne yapıldı?” diye sorduğunda eski kaydı aratın, formu açın ve PDF’i yeniden oluşturup müşteriye e-postayla iletin.</p>
+        <div class="field"><label for="history-search">1. Firmayı arayın</label><input id="history-search" type="search" autocomplete="off" aria-describedby="history-status"></div>
+        <h3 class="history-step">2. Eski formu açın</h3>
+        <p class="history-status" id="history-status" role="status" aria-live="polite"></p>
+        <ul class="history-list" id="history-list"></ul>
+        <div class="history-detail" id="history-detail" hidden>
+            <h3 class="history-step" id="history-detail-title" tabindex="-1">Seçilen kayıt</h3>
+            <dl class="history-summary" id="history-summary"></dl>
+            <h3 class="history-step">3. PDF’i yeniden oluşturun</h3>
+            <button type="button" class="btn secondary" id="history-pdf" data-mg-event="mg_demo_action" data-mg-label="demo_history_pdf" data-mg-placement="demo">PDF’i yeniden oluştur</button>
+            <h3 class="history-step">4. Müşteriye e-postayla gönderin</h3>
+            <div class="field"><label for="history-email">Gönderilecek adres</label><input id="history-email" value="ornek@ornek.test" readonly></div>
+            <p class="history-note">Demoda e-posta gönderilmez; gerçek kullanımda PDF, müşterinin e-posta adresine gider.</p>
+            <button type="button" class="btn primary" id="history-send" data-mg-event="mg_demo_action" data-mg-label="demo_history_send" data-mg-placement="demo">Müşteriye e-postayla gönder</button>
+            <div id="history-sent" role="status" aria-live="polite"><div class="success" id="history-success">Gönderildi (demo). Gerçek e-posta gönderilmedi.</div></div>
+        </div>
+    </div></section><div class="footer">MG Dijital · Saha servis süreçleri için dijital form, imza ve raporlama<br><button type="button" class="mg-consent-settings" id="mgConsentSettings">Analitik tercihleri</button></div></main><div id="printPreview"></div>
+<script src="../js/demo.js?v=20261222" defer></script>
 
 <div class="mg-consent" id="mgConsentBanner" role="region" aria-label="Analitik çerez tercihleri" hidden>
     <strong>Analitik tercihleri</strong>
@@ -93,5 +111,5 @@
         <button type="button" data-mg-consent="accept">Analitiğe izin ver</button>
     </div>
 </div>
-<script src="../js/mg-analytics-events.js?v=20261203b" defer></script>
+<script src="../js/mg-analytics-events.js?v=20261222" defer></script>
 </body></html>

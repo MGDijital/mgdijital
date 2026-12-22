@@ -127,7 +127,9 @@
         "demo_print_requested",
         "demo_submit_invalid",
         "demo_service_type",
-        "demo_control_check"
+        "demo_control_check",
+        "demo_view_new",
+        "demo_view_history"
     ]);
 
     const ALLOWED_PLACEMENTS = new Set([
@@ -202,7 +204,8 @@
         "demo_form",
         "demo_customer_info",
         "demo_devices",
-        "demo_checks"
+        "demo_checks",
+        "demo_history"
     ]);
 
     const DEMO_ACTIONS = new Set([
@@ -218,7 +221,11 @@
         "demo_print_requested",
         "demo_submit_invalid",
         "demo_service_type",
-        "demo_control_check"
+        "demo_control_check",
+        "demo_history_search",
+        "demo_history_open",
+        "demo_history_pdf",
+        "demo_history_send"
     ]);
 
     // ============================================
@@ -803,6 +810,44 @@
         });
     }
 
+    // ----------------------------------------
+    // Gecmis kayitlar (arama metni gonderilmez)
+    // ----------------------------------------
+
+    const historyView =
+        document.getElementById("historyView");
+
+    if (historyView) {
+        const historySearch =
+            document.getElementById("history-search");
+
+        if (historySearch) {
+            historySearch.addEventListener(
+                "input",
+                () => {
+                    trackDemoActionOnce(
+                        "demo_history_search"
+                    );
+                }
+            );
+        }
+
+        historyView.addEventListener("click", (event) => {
+            const button =
+                event.target instanceof Element
+                    ? event.target.closest(
+                        'button[data-mg-event="mg_demo_action"]'
+                    )
+                    : null;
+
+            if (!button) return;
+
+            trackDemoAction(
+                button.getAttribute("data-mg-label")
+            );
+        });
+    }
+
     // ============================================
     // 11. DEMO ACTION HELPER
     // ============================================
@@ -816,6 +861,17 @@
             action_id: actionId,
             placement: "demo"
         });
+    }
+
+    const sentDemoActions = new Set();
+
+    function trackDemoActionOnce(actionId) {
+        if (sentDemoActions.has(actionId)) {
+            return;
+        }
+
+        sentDemoActions.add(actionId);
+        trackDemoAction(actionId);
     }
 
     // ============================================

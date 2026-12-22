@@ -116,6 +116,7 @@
 .page-home .feature-card h3 { font-size: 1.13rem; line-height: 1.3; letter-spacing: -.03em; font-weight: 600; margin: 0 0 12px; }
 .page-home .feature-card:nth-child(-n+2) h3 { font-size: 1.6rem; }
 .page-home .feature-card p { color: var(--muted); font-size: .9rem; line-height: 1.75; margin: 0; max-width: 370px; }
+.page-home .feature-card p + p { margin-top: 10px; }
 .page-home .feature-art { position: absolute; bottom: -12px; left: 36px; right: 36px; height: 175px; color: var(--blue); }
 .page-home .feature-art svg { display: block; width: 100%; height: 100%; }
 .page-home .steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
