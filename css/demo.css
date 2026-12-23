@@ -119,6 +119,14 @@ button, a, input, select, textarea { touch-action: manipulation; }
 .history-detail .success { margin: 16px 0 0; }
 .history-detail .field { margin-bottom: 12px; }
 
+/* Demo iletisim bolumu; izin bandi acikken dugmeler bandin ustune kaydirilabilsin. */
+#demo-iletisim .view-switch { margin-bottom: 12px; }
+#demo-iletisim .history-note { margin: 0; }
+#demo-iletisim { scroll-margin-top: 96px; }
+.hero-contact { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; color: var(--demo-blue); font-weight: 600; text-underline-offset: 4px; }
+body.mg-demo:has(.mg-consent:not([hidden])) .main { padding-bottom: 22rem; }
+@media (min-width: 701px) { body.mg-demo:has(.mg-consent:not([hidden])) .main { padding-bottom: 16rem; } }
+
 /* The form's existing printable document and PDF output. */
 #printPreview { display: none; }
 .print-sheet{font:12px Arial,sans-serif;color:#172033}

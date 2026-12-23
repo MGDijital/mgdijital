@@ -205,7 +205,8 @@
         "demo_customer_info",
         "demo_devices",
         "demo_checks",
-        "demo_history"
+        "demo_history",
+        "demo_contact"
     ]);
 
     const DEMO_ACTIONS = new Set([

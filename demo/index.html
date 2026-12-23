@@ -50,7 +50,7 @@
         }
     </script>
     <link rel="stylesheet" href="../css/design-system.css?v=20261216">
-    <link rel="stylesheet" href="../css/demo.css?v=20261222">
+    <link rel="stylesheet" href="../css/demo.css?v=20261223">
     <script src="../js/site-ui.js?v=20261216" defer></script>
 </head>
 <body class="mg-demo">
@@ -64,7 +64,7 @@
         <a class="back" href="/" data-mg-event="mg_nav_click" data-mg-label="demo_return_home" data-mg-placement="header"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Ana sayfaya dön</a>
     </div>
 </header>
-<section class="hero" data-mg-section="demo_hero"><div class="wrap"><div><div class="eyebrow">İnteraktif ürün demosu</div><h1>Bakım servis formu</h1><p>Sahada servis formunun nasıl doldurulduğunu deneyin. Örnek bilgileri düzenleyin, imzaları ekleyin ve tamamlanan formu yazdırma ekranından PDF olarak kaydedin.</p></div><span class="demo-tag">Örnek firma · Demo verileri</span></div></section>
+<section class="hero" data-mg-section="demo_hero"><div class="wrap"><div><div class="eyebrow">İnteraktif ürün demosu</div><h1>Bakım servis formu</h1><p>Sahada servis formunun nasıl doldurulduğunu deneyin. Örnek bilgileri düzenleyin, imzaları ekleyin ve tamamlanan formu yazdırma ekranından PDF olarak kaydedin.</p><a class="hero-contact" href="#demo-iletisim">Kendi formunuzla görmek için bize ulaşın</a></div><span class="demo-tag">Örnek firma · Demo verileri</span></div></section>
 <main id="demo-main" tabindex="-1" class="wrap main" data-mg-section="demo_form"><div class="view-switch" role="group" aria-label="Demo ekranı"><button type="button" class="btn secondary" id="viewNew" aria-pressed="true" disabled data-mg-event="mg_demo_click" data-mg-label="demo_view_new" data-mg-placement="demo">Yeni form</button><button type="button" class="btn secondary" id="viewHistory" aria-pressed="false" disabled data-mg-event="mg_demo_click" data-mg-label="demo_view_history" data-mg-placement="demo">Geçmiş kayıtlar</button></div><div class="notice">Bu ekran örnek amaçlıdır. Girdiğiniz bilgiler sunucuya gönderilmez veya kaydedilmez.</div>
     <noscript><p class="notice">Demo formunu ve PDF oluşturmayı kullanmak için JavaScript’i etkinleştirin.</p></noscript>
     <form id="serviceForm">
@@ -100,6 +100,15 @@
             <button type="button" class="btn primary" id="history-send" data-mg-event="mg_demo_action" data-mg-label="demo_history_send" data-mg-placement="demo">Müşteriye e-postayla gönder</button>
             <div id="history-sent" role="status" aria-live="polite"><div class="success" id="history-success">Gönderildi (demo). Gerçek e-posta gönderilmedi.</div></div>
         </div>
+    </div></section>
+    <section class="form-card" id="demo-iletisim" aria-labelledby="demo-iletisim-title" data-mg-section="demo_contact"><div class="card-head"><h2 id="demo-iletisim-title">Kendi formunuzla görmek ister misiniz?</h2></div><div class="card-body">
+        <p class="history-lead">Doldurulmamış servis formunuzun bir fotoğrafını gönderin (üzerinde müşteri bilgisi veya imza olmasın); dijitale nasıl uyarlanacağını birlikte değerlendirelim.</p>
+        <div class="view-switch">
+            <a class="btn primary" href="https://wa.me/905342490642?text=Merhaba%2C%20canl%C4%B1%20demonuzu%20inceledim.%20Kendi%20servis%20formumuz%20i%C3%A7in%20bilgi%20almak%20istiyorum.%0AFirma%3A" target="_blank" rel="noopener noreferrer" data-mg-event="mg_whatsapp_click" data-mg-label="whatsapp_demo" data-mg-placement="demo">WhatsApp'tan yazın</a>
+            <a class="btn secondary" href="tel:+905342490642" data-mg-event="mg_phone_click" data-mg-label="call_contact" data-mg-placement="demo">Arayın: 0534 249 06 42</a>
+            <a class="btn secondary" href="mailto:info@mgdijitalcozumler.com?subject=Demo%20sonras%C4%B1%3A%20servis%20formu&amp;body=Merhaba%2C%20canl%C4%B1%20demonuzu%20inceledim.%20Kendi%20servis%20formumuz%20i%C3%A7in%20bilgi%20almak%20istiyorum.%0D%0AFirma%3A" data-mg-event="mg_email_click" data-mg-label="email_demo" data-mg-placement="demo">E-posta gönderin</a>
+        </div>
+        <p class="history-note">info@mgdijitalcozumler.com</p>
     </div></section><div class="footer">MG Dijital · Saha servis süreçleri için dijital form, imza ve raporlama<br><button type="button" class="mg-consent-settings" id="mgConsentSettings">Analitik tercihleri</button></div></main><div id="printPreview"></div>
 <script src="../js/demo.js?v=20261222" defer></script>
 
@@ -111,5 +120,5 @@
         <button type="button" data-mg-consent="accept">Analitiğe izin ver</button>
     </div>
 </div>
-<script src="../js/mg-analytics-events.js?v=20261222" defer></script>
+<script src="../js/mg-analytics-events.js?v=20261223" defer></script>
 </body></html>
