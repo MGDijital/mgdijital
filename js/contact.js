@@ -8,18 +8,45 @@
     const message = [
         'Merhaba,',
         '',
-        'MG Dijital çözümünüz hakkında bilgi almak ve demo talep etmek istiyorum.',
+        'MG Dijital çözümü hakkında bilgi almak ve demo talep etmek istiyorum.',
         '',
         'Firma:',
         'Faaliyet alanı:',
+        'Teknisyen sayısı:',
+        'Servis formlarını şu an nasıl tutuyorsunuz:',
         'İlgilendiğim konu:',
         '',
-        'Teşekkürler.'
-    ].join('\n');
+        'Teşekkürler.',
+        '',
+        'Kaynak: iletişim sayfası'
+    ];
 
     const emailCta = document.getElementById('emailCta');
     const whatsappCta = document.getElementById('whatsappCta');
 
-    emailCta.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
-    whatsappCta.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
+    emailCta.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message.join('\r\n'))}`;
+    whatsappCta.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message.join('\n'))}`;
+
+    // Kopyala düğmesi yalnızca JavaScript açıkken görünür.
+    const copyButton = document.getElementById('copyEmail');
+    const copyStatus = document.getElementById('copyStatus');
+    const emailText = document.getElementById('emailAddress');
+
+    // Kısa gecikme, aynı sonucun art arda tıklamada yeniden duyurulmasını sağlar.
+    const announce = text => setTimeout(() => { copyStatus.textContent = text; }, 100);
+
+    copyButton.hidden = false;
+    copyButton.addEventListener('click', async () => {
+        copyStatus.textContent = '';
+        try {
+            await navigator.clipboard.writeText(email);
+            announce('E-posta adresi kopyalandı.');
+        } catch {
+            const range = document.createRange();
+            range.selectNodeContents(emailText);
+            window.getSelection().removeAllRanges();
+            window.getSelection().addRange(range);
+            announce('Kopyalanamadı. Seçili adresi elle kopyalayın.');
+        }
+    });
 })();
