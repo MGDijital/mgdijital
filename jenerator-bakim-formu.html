@@ -125,6 +125,14 @@
                 "@type": "Answer",
                 "text": "Evet. Word ve Excel sürümlerinde kontrol maddelerini, cihaz alanlarını ve logoyu değiştirebilirsiniz. Dijital formda bu maddeler firmanıza göre hazırlanır."
               }
+            },
+            {
+              "@type": "Question",
+              "name": "Jeneratör bakım formu elektrik pano servisinde kullanılabilir mi?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Olduğu gibi değil, düzenleyerek kullanılabilir. Müşteri bilgileri, arıza tanımı, yapılan işlemler, kullanılan malzemeler ve imza alanları pano servisinde de işinize yarar. Cihaz bilgilerini ve kontrol maddelerini Word veya Excel dosyasında kendi pano kontrol listenize göre değiştirmeniz gerekir."
+              }
             }
           ]
         }
@@ -132,7 +140,7 @@
     }
   </script>
   <link rel="stylesheet" href="css/design-system.css?v=20261216">
-  <link rel="stylesheet" href="css/pages.css?v=20261216">
+  <link rel="stylesheet" href="css/pages.css?v=20261224">
   <script src="js/site-ui.js?v=20261216" defer></script>
 </head>
 <body class="mg-site page-service">
@@ -192,22 +200,22 @@
           <span class="template-format">.xlsx</span>
           <h3>Excel bakım formu</h3>
           <p>Kontrol sonucunda açılır liste var. Malzeme tutarları ve toplam otomatik hesaplanır.</p>
-          <a class="btn btn-primary" href="ornekler/jenerator-bakim-formu.xlsx" download data-mg-event="mg_nav_click" data-mg-label="jenerator_template_xlsx" data-mg-placement="content">Excel şablonunu indir</a>
+          <a class="btn btn-primary" href="ornekler/jenerator-bakim-formu.xlsx" download data-mg-event="mg_nav_click" data-mg-label="jenerator_template_xlsx" data-mg-placement="content">Jeneratör bakım formu indir (Excel)</a>
         </article>
         <article class="service-card template-card">
           <span class="template-format">.docx</span>
           <h3>Word bakım formu</h3>
           <p>Logonuzu ekleyin, kontrol maddelerini jeneratörünüzün bakım talimatına göre düzenleyin.</p>
-          <a class="btn btn-primary" href="ornekler/jenerator-bakim-formu.docx" download data-mg-event="mg_nav_click" data-mg-label="jenerator_template_docx" data-mg-placement="content">Word şablonunu indir</a>
+          <a class="btn btn-primary" href="ornekler/jenerator-bakim-formu.docx" download data-mg-event="mg_nav_click" data-mg-label="jenerator_template_docx" data-mg-placement="content">Jeneratör bakım formu indir (Word)</a>
         </article>
         <article class="service-card template-card">
           <span class="template-format">.pdf</span>
           <h3>PDF bakım formu</h3>
           <p>Yazdırmaya hazır tek sayfa. Sahada kalemle doldurmak için çoğaltabilirsiniz.</p>
-          <a class="btn btn-primary" href="ornekler/jenerator-bakim-formu.pdf" download data-mg-event="mg_nav_click" data-mg-label="jenerator_template_pdf" data-mg-placement="content">PDF şablonunu indir</a>
+          <a class="btn btn-primary" href="ornekler/jenerator-bakim-formu.pdf" download data-mg-event="mg_nav_click" data-mg-label="jenerator_template_pdf" data-mg-placement="content">Jeneratör bakım formu indir (PDF)</a>
         </article>
       </div>
-      <p class="template-note">Kâğıt formu doldurup taramak yerine aynı alanları tablette doldurabilir, müşteriye ekranda imzalatabilir ve PDF raporu otomatik oluşturabilirsiniz. <a href="/demo/" data-mg-event="mg_demo_click" data-mg-label="jenerator_templates_demo" data-mg-placement="content">Canlı demoda deneyin</a>.</p>
+      <p class="template-note">Kâğıt formu doldurup taramak yerine aynı alanları tablette doldurabilir, müşteriye ekranda imzalatabilir ve PDF rapor oluşturabilirsiniz. <a href="/demo/" data-mg-event="mg_demo_click" data-mg-label="jenerator_templates_demo" data-mg-placement="content">Genel servis formunu canlı demoda deneyin</a>.</p>
     </div>
   </section>
   <section class="service-section" id="formda-neler-var" aria-labelledby="fields-title" tabindex="-1" data-mg-section="jenerator_fields">
@@ -222,6 +230,7 @@
         <article class="service-card"><h3>Elektrik ve marş</h3><p>Akü voltajı ve kutup başları, kayış durumu ve otomatik transfer panosu kontrolü.</p></article>
         <article class="service-card"><h3>Test çalıştırma</h3><p>Yüksüz ve yükte test, egzoz hattı ve sızdırmazlık. Voltaj ve frekans değerlerini ölçüm sütununa yazabilirsiniz.</p></article>
       </div>
+      <p class="template-note">Elektrik ve pano servisi yapıyorsanız bu şablonu kendi elektrik servis formunuza dönüştürebilirsiniz. Word veya Excel dosyasında jeneratör alanlarını pano adı gibi kendi alanlarınızla değiştirin. Jeneratöre özel maddelerin yerine kablo ve klemens bağlantıları, şalter ve sigorta durumu, pano etiketleri gibi kontrol maddelerinizi yazın. Hazır şablonda bu pano maddeleri yoktur. Ölçüm yöntemi ve değerler için üretici talimatını ve yürürlükteki mevzuatı esas alın.</p>
     </div>
   </section>
   <section class="service-section service-section-muted" id="nasil-doldurulur" aria-labelledby="steps-title" tabindex="-1" data-mg-section="jenerator_steps">
@@ -266,6 +275,10 @@
           <summary><h3>Şablonu kendi jeneratörüme uyarlayabilir miyim?</h3></summary>
           <p>Evet. Word ve Excel sürümlerinde kontrol maddelerini, cihaz alanlarını ve logoyu değiştirebilirsiniz. Dijital formda bu maddeler firmanıza göre hazırlanır.</p>
         </details>
+        <details>
+          <summary><h3>Jeneratör bakım formu elektrik pano servisinde kullanılabilir mi?</h3></summary>
+          <p>Olduğu gibi değil, düzenleyerek kullanılabilir. Müşteri bilgileri, arıza tanımı, yapılan işlemler, kullanılan malzemeler ve imza alanları pano servisinde de işinize yarar. Cihaz bilgilerini ve kontrol maddelerini Word veya Excel dosyasında kendi pano kontrol listenize göre değiştirmeniz gerekir.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -304,6 +317,6 @@
     <button type="button" data-mg-consent="accept">Analitiğe izin ver</button>
   </div>
 </div>
-<script src="js/mg-analytics-events.js?v=20261203b" defer></script>
+<script src="js/mg-analytics-events.js?v=20261224" defer></script>
 </body>
 </html>

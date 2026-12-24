@@ -23,6 +23,7 @@
         "mg_phone_click",
         "mg_email_click",
         "mg_whatsapp_click",
+        "mg_copy_click",
         "mg_social_click",
         "mg_privacy_click",
         "mg_menu_toggle",
@@ -55,6 +56,7 @@
         "email_demo",
         "whatsapp_contact",
         "whatsapp_demo",
+        "email_copy",
         "privacy_policy",
 
         // Servis formu tanitim sayfasi
@@ -112,6 +114,9 @@
         "dispatch_footer_privacy",
         "service_dispatch_link",
 
+        // Kombi sayfasi
+        "kombi_example_nav",
+
         // Demo sayfasi
         "demo_home_logo",
         "demo_return_home",
@@ -164,6 +169,8 @@
         "dispatch_custom",
         "dispatch_faq",
         "dispatch_cta",
+        "dispatch_definition",
+        "kombi_example",
 
         // Iletisim
         "contact_hero",
