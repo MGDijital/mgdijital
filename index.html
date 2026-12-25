@@ -268,7 +268,7 @@
     }
   </script>
   <link rel="stylesheet" href="css/design-system.css?v=20261216">
-  <link rel="stylesheet" href="css/home.css?v=20261216">
+  <link rel="stylesheet" href="css/home.css?v=20261225">
   <script src="js/site-ui.js?v=20261216" defer></script>
 </head>
 <body class="mg-site page-home">
@@ -506,6 +506,46 @@
     </div>
   </section>
 
+  <section class="content-section case-section" id="ornek-calisma" aria-labelledby="case-title" data-mg-section="sample_case">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="eyebrow">Örnek çalışma</span>
+        <h2 id="case-title">Kâğıt formunuz ekranda nasıl görünür?</h2>
+        <p class="section-intro">İndirilen hazır bir uygulama değil; sistem kullandığınız forma göre uyarlanır. Bir yangın pompası bakım formu üzerinden gösterelim.</p>
+      </div>
+      <div class="case-stage">
+        <figure class="case-side">
+          <figcaption>Kullandığınız kâğıt form</figcaption>
+          <div class="case-paper" role="img" aria-label="Boş kâğıt form örneği: kaşe yeri, firma ve basınç satırları, üç kontrol kutucuğu ve iki imza alanı">
+            <div class="paper-head"><span class="paper-stamp"><i class="case-pin">1</i>Firma kaşesi</span><strong>Yangın Pompası<br>Bakım Formu</strong></div>
+            <div class="paper-rows"><i class="case-pin">2</i><span>Firma</span><span>Tarih</span><span>Emme basıncı</span><span>Basma basıncı</span></div>
+            <div class="paper-checks"><i class="case-pin">3</i><span>Kaçak kontrolü</span><span>Pano testi</span><span>Akü kontrolü</span></div>
+            <div class="paper-signs"><i class="case-pin">4</i><span>Teknisyen</span><span>Müşteri</span></div>
+          </div>
+        </figure>
+        <svg class="case-arrow" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 24h31M27 12l12 12-12 12"/></svg>
+        <figure class="case-side">
+          <figcaption>Size göre uyarlanan ekran</figcaption>
+          <div class="case-screen" role="img" aria-label="Aynı formun ekrandaki hâli: firma logosu, doldurulmuş basınç alanları, işaretlenmiş kontroller ve iki imza">
+            <div class="screen-head"><strong>Yangın pompası<br>bakım formu</strong><span class="screen-logo"><i class="case-pin">1</i>LOGONUZ</span></div>
+            <div class="screen-fields"><i class="case-pin">2</i><span><small>Firma</small>Örnek İşletme A.Ş.</span><span><small>Tarih</small>18.12.2026</span><span><small>Emme basıncı</small>1,2 bar</span><span><small>Basma basıncı</small>8,0 bar</span></div>
+            <div class="screen-checks"><i class="case-pin">3</i><span>Kaçak kontrolü</span><span>Pano testi</span><span>Akü kontrolü</span></div>
+            <div class="screen-signs"><i class="case-pin">4</i><span><small>Teknisyen</small><svg viewBox="0 0 120 40"><path d="M6 28c9-22 17-25 16-9-1 13-7 14-5 5 3-12 14-13 13-3-1 8 7 7 11-1 3-6 8-6 7 1-1 6 6 6 11 0 6-8 12-7 12-1 0 7 14 5 40-7"/></svg></span><span><small>Müşteri</small><svg viewBox="0 0 120 40"><path d="M8 12c4 7 5 15 3 21M7 15c13-9 26-4 18 5-4 5-9 5-13 4 10 1 13 10 23 7 8-3 6-12 12-11 6 2-2 12 6 11 8-2 7-12 13-11 6 2-1 11 8 10 9-1 18-6 36-4"/></svg></span></div>
+            <div class="screen-action">PDF oluştur</div>
+          </div>
+        </figure>
+      </div>
+      <p class="case-disclaimer">Örnek verilerle hazırlanmıştır; gerçek bir müşteri çalışması değildir.</p>
+      <ol class="case-map">
+        <li><span class="case-pin" aria-hidden="true">1</span><h3>Kaşe yeri, logonuz olur</h3><p>Formun başında firmanızın adı ve logosu durur.</p></li>
+        <li><span class="case-pin" aria-hidden="true">2</span><h3>Satırlar, alanlarınız olur</h3><p>Formunuzda ne yazılıyorsa ekranda o sorulur. El yazısını çözmeye gerek kalmaz.</p></li>
+        <li><span class="case-pin" aria-hidden="true">3</span><h3>Kutucuklar, dokunuş olur</h3><p>Kontrol listeniz aynı maddelerle gelir; teknisyen dokunarak işaretler.</p></li>
+        <li><span class="case-pin" aria-hidden="true">4</span><h3>İmza, ekranda atılır</h3><p>Teknisyen ve müşteri aynı kayda imza atar, form PDF olarak oluşturulur.</p></li>
+      </ol>
+      <div class="case-links"><a class="btn btn-ghost" href="/demo/" data-mg-event="mg_demo_click" data-mg-label="case_demo" data-mg-placement="content">Benzer bir formu demoda doldurun</a></div>
+    </div>
+  </section>
+
   <section class="content-section" id="sektorler" data-mg-section="sectors">
     <div class="wrap">
       <div class="section-head">
@@ -584,6 +624,24 @@
     </div>
   </section>
 
+
+  <section class="content-section process-section" id="proje-sureci" aria-labelledby="process-title" data-mg-section="project_process">
+    <div class="wrap process-grid">
+      <div class="process-head">
+        <span class="eyebrow">Birlikte çalışma</span>
+        <h2 id="process-title">Yazdıktan sonra ne olacak?</h2>
+        <p class="section-intro">Baştan sona sistemi geliştiren kişiyle konuşursunuz. Her adımda elinize ne geçeceği bellidir.</p>
+        <a class="btn btn-primary" href="/iletisim" data-mg-event="mg_contact_click" data-mg-label="process_contact" data-mg-placement="content">Boş formunuzu gönderin</a>
+      </div>
+      <ol class="process-list">
+        <li><h3>Formunuzu gönderirsiniz</h3><p>Boş formunuzun fotoğrafı yeterli. Üzerinde müşteri bilgisi veya imza olmasın.</p><p class="process-gain"><strong>Elinize geçen:</strong> Formunuzun dijitale nasıl uyarlanacağına dair ilk değerlendirme.</p></li>
+        <li><h3>Kapsamı netleştiririz</h3><p>Kaç form olacağını, kimlerin hangi cihazdan kullanacağını ve servis çağrısı takibi gerekip gerekmediğini konuşuruz.</p><p class="process-gain"><strong>Elinize geçen:</strong> Nelerin dahil olduğunu madde madde yazan teklif ve tek seferlik proje bedeli.</p></li>
+        <li><h3>Sistemi size göre uyarlarım</h3><p>Alanlar, logo ve iş akışı firmanıza göre düzenlenir.</p><p class="process-gain"><strong>Elinize geçen:</strong> Kendi formunuzla deneyebileceğiniz bir ekran.</p></li>
+        <li><h3>Teslim ederim, sonrasında da buradayım</h3><p>Anlaştığımız kapsamda eksik kalan işleri ve benden kaynaklanan yazılım hatalarını ücretsiz düzeltirim.</p><p class="process-gain"><strong>Elinize geçen:</strong> Firmanıza özel, çalışan sistem.</p></li>
+      </ol>
+      <p class="process-note">Sunucu ve işletme giderleri firmanıza aittir. Bakım ve yeni geliştirmeler ayrıca fiyatlandırılır.</p>
+    </div>
+  </section>
 
   <section class="content-section faq-section" id="sss" aria-labelledby="faq-title" data-mg-section="faq">
     <div class="wrap">
@@ -702,6 +760,6 @@
     <button type="button" data-mg-consent="accept">Analitiğe izin ver</button>
   </div>
 </div>
-<script src="js/mg-analytics-events.js?v=20261224" defer></script>
+<script src="js/mg-analytics-events.js?v=20261225" defer></script>
 </body>
 </html>

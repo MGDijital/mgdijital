@@ -308,3 +308,80 @@
   .page-home .hero h1 em { background: none; color: var(--ink); }
   .page-home .hero-actions .btn-primary { background: var(--blue); }
 }
+
+/* Sample case: the same form on paper and on screen, matched by numbered pins. */
+.page-home .case-section { border-top: 1px solid var(--line); }
+.page-home .case-stage { display: grid; grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr); align-items: center; gap: 36px; max-width: 980px; margin-inline: auto; padding: 44px; border-radius: 30px; background: var(--surface); }
+.page-home .case-side { min-width: 0; margin: 0; }
+.page-home .case-side figcaption { margin-bottom: 18px; color: var(--muted); font-size: .85rem; font-weight: 600; text-align: center; }
+.page-home .case-arrow { width: 48px; fill: none; stroke: var(--green); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.page-home .case-pin { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--blue); color: #fff; font: 600 .75rem/1 var(--body); letter-spacing: 0; }
+.page-home .case-stage { --case-pad: 26px; }
+.page-home .case-stage .case-pin { position: absolute; top: 50%; left: calc(var(--case-pad) * -1 - 12px); transform: translateY(-50%); }
+.page-home .case-stage .screen-logo .case-pin { top: 0; left: -10px; }
+.page-home :is(.case-paper, .case-screen) { display: grid; gap: 20px; min-height: 482px; align-content: space-between; padding: 26px var(--case-pad); font-size: .84rem; line-height: 1.4; }
+.page-home :is(.case-paper, .case-screen) > div { position: relative; }
+.page-home .case-paper { background: #fffdf6; border: 1px solid #ddd6c3; box-shadow: 0 10px 28px #10243a12; color: #4a4639; }
+.page-home .paper-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.page-home .paper-head strong { font-size: .95rem; text-align: right; }
+.page-home .paper-stamp { position: relative; display: grid; place-items: center; width: 96px; height: 56px; border: 1px dashed #a29a83; color: #6b6555; font-size: .72rem; }
+.page-home .paper-rows { display: grid; gap: 14px; }
+.page-home .paper-rows span { display: flex; align-items: flex-end; gap: 8px; }
+.page-home .paper-rows span::after { content: ''; flex: 1; border-bottom: 1px dotted #8b8470; transform: translateY(-3px); }
+.page-home .paper-checks { display: grid; gap: 9px; }
+.page-home .paper-checks span { display: flex; align-items: center; gap: 10px; }
+.page-home .paper-checks span::before { content: ''; width: 15px; height: 15px; border: 1.5px solid #8b8470; }
+.page-home .paper-signs, .page-home .screen-signs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.page-home .paper-signs span { height: 66px; padding: 7px 9px; border: 1px solid #b7af98; font-size: .72rem; }
+.page-home .case-screen { overflow: visible; padding-top: 0; border: 1px solid var(--line); border-radius: 22px; background: var(--white); box-shadow: 0 16px 40px #10243a1a; }
+.page-home .screen-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-inline: calc(var(--case-pad) * -1); padding: 18px var(--case-pad); border-radius: 21px 21px 0 0; background: var(--green); color: #fff; }
+.page-home .screen-head strong { font-size: .95rem; }
+.page-home .screen-logo { position: relative; padding: 9px 14px; border-radius: 8px; background: #fff; color: var(--green); font-size: .72rem; font-weight: 700; }
+.page-home .screen-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.page-home .screen-fields span { padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; font-weight: 600; }
+.page-home :is(.screen-fields, .screen-signs) small { display: block; color: var(--muted); font-size: .7rem; font-weight: 400; }
+.page-home .screen-checks { display: grid; gap: 9px; }
+.page-home .screen-checks span { display: flex; align-items: center; gap: 10px; }
+.page-home .screen-checks span::before { content: ''; width: 18px; height: 18px; border-radius: 50%; background: var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9.3 2.7 2.7L13 6.5'/%3E%3C/svg%3E") center / contain; }
+.page-home .screen-signs span { min-width: 0; padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.page-home .screen-signs svg { display: block; width: 100%; height: 34px; fill: none; stroke: #1b3f8f; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.page-home .screen-action { padding: 11px; border-radius: 999px; background: var(--blue); color: #fff; font-weight: 600; text-align: center; }
+.page-home .case-disclaimer { margin: 18px 0 44px; color: var(--muted); font-size: .85rem; text-align: center; }
+.page-home .case-map { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin: 0; padding: 0; list-style: none; }
+.page-home .case-map h3 { margin: 16px 0 8px; font-size: 1.06rem; font-weight: 600; line-height: 1.35; letter-spacing: -.02em; }
+.page-home .case-map p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.7; }
+.page-home .case-links { margin-top: 44px; text-align: center; }
+
+/* Project process: what the customer does, and what they receive at each step. */
+.page-home .process-section { border-top: 1px solid var(--line); }
+.page-home .process-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 28px 80px; align-items: start; }
+.page-home .process-head .btn { margin-top: 12px; }
+.page-home .process-list { counter-reset: process; margin: 0; padding: 0; list-style: none; }
+.page-home .process-list li { counter-increment: process; position: relative; padding: 0 0 34px 62px; }
+.page-home .process-list li::before { content: counter(process); position: absolute; left: 0; top: -4px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--mint-surface); color: var(--green); font-weight: 600; }
+.page-home .process-list li:not(:last-child)::after { content: ''; position: absolute; left: 18px; top: 42px; bottom: 12px; border-left: 2px solid var(--mint-surface); }
+.page-home .process-list li:last-child { padding-bottom: 0; }
+.page-home .process-list h3 { margin: 0 0 8px; font-size: 1.2rem; font-weight: 600; line-height: 1.35; letter-spacing: -.03em; }
+.page-home .process-list p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.7; }
+.page-home .process-list .process-gain { margin-top: 10px; color: var(--ink); }
+.page-home .process-gain strong { font-weight: 600; color: var(--green); }
+.page-home .process-note { grid-column: 2; margin: 0; padding: 18px 0 0 62px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+@media (max-width: 780px) {
+  .page-home .case-stage { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 24px; padding: 32px 28px; }
+  .page-home .case-side { width: min(100%, 400px); }
+  .page-home .case-arrow { width: 38px; transform: rotate(90deg); }
+  .page-home :is(.case-paper, .case-screen) { min-height: 0; }
+  .page-home .case-map { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 28px; }
+  .page-home .process-grid { grid-template-columns: 1fr; gap: 36px; }
+  .page-home .process-note { grid-column: auto; padding-left: 0; }
+}
+@media (max-width: 520px) {
+  .page-home .case-stage { --case-pad: 20px; padding: 26px 18px 30px; border-radius: 24px; }
+  .page-home .case-screen { padding-bottom: 20px; }
+  .page-home .case-map { grid-template-columns: 1fr; gap: 24px; }
+  .page-home .case-map li { position: relative; padding-left: 40px; }
+  .page-home .case-map .case-pin { position: absolute; left: 0; top: 0; }
+  .page-home .case-map h3 { margin-top: 0; }
+  .page-home .case-links .btn, .page-home .process-head .btn { width: 100%; }
+  .page-home .process-list li { padding-left: 54px; }
+}
