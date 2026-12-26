@@ -267,9 +267,10 @@
       ]
     }
   </script>
-  <link rel="stylesheet" href="css/design-system.css?v=20261216">
-  <link rel="stylesheet" href="css/home.css?v=20261225">
+  <link rel="stylesheet" href="css/design-system.css?v=20261227">
+  <link rel="stylesheet" href="css/home.css?v=20261227">
   <script src="js/site-ui.js?v=20261216" defer></script>
+  <script src="js/motion.js?v=20261227" defer></script>
 </head>
 <body class="mg-site page-home">
 <a class="skip-link" href="#main-content">İçeriğe geç</a>
@@ -296,9 +297,9 @@
   <section class="hero" id="anasayfa" data-mg-section="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <div class="hero-tag"><span class="status-dot" aria-hidden="true"></span> Servis formu · Çağrı yönetimi · Saha ekibi</div>
+        <div class="hero-tag"><span class="status-dot" aria-hidden="true"></span> İki ayrı çözüm: servis formu ve servis çağrı yönetimi</div>
         <h1>Teknik servis için <em>dijital servis formu</em></h1>
-        <p>Tüm periyodik bakım ve arıza müdahale süreçlerinizi tek bir akıllı platformda toplayın. Saha ekipleriniz formu anında doldursun, onayı alsın ve PDF raporunu oluştursun.</p>
+        <p>Saha ekibiniz formu ekranda doldursun, imzayı alsın, PDF raporunu oluştursun. Arıza çağrılarını ve teknisyenleri yönetmek için de ayrı bir çözüm var.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="/demo/" data-mg-event="mg_demo_click" data-mg-label="live_demo" data-mg-placement="hero">Canlı Demoyu Deneyin <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
           <a class="btn btn-ghost" href="#cozum" data-mg-event="mg_nav_click" data-mg-label="explore_features" data-mg-placement="hero">Özellikleri Keşfet <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
@@ -357,13 +358,8 @@
 
   <div class="trust-strip">
     <div class="wrap trust-inner">
-      <div class="trust-copy">Servis sürecinin çağrıdan arşivine kadar</div>
-      <div class="trust-items">
-        <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg> Çağrı kaydı</span>
-        <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg> Teknisyen atama</span>
-        <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg> Dijital imza</span>
-        <span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg> PDF raporlama</span>
-      </div>
+      <div class="trust-group"><strong>Servis formu</strong><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg> Dijital imza</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg> PDF raporlama</span></div>
+      <div class="trust-group"><strong>Servis çağrı yönetimi</strong><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg> Çağrı kaydı</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg> Teknisyen atama</span></div>
     </div>
   </div>
 
@@ -630,14 +626,38 @@
       <div class="process-head">
         <span class="eyebrow">Birlikte çalışma</span>
         <h2 id="process-title">Yazdıktan sonra ne olacak?</h2>
-        <p class="section-intro">Baştan sona sistemi geliştiren kişiyle konuşursunuz. Her adımda elinize ne geçeceği bellidir.</p>
+        <p class="section-intro">Baştan sona sistemi geliştiren kişiyle konuşursunuz. Her adımda sizi neyin beklediğini baştan bilirsiniz.</p>
         <a class="btn btn-primary" href="/iletisim" data-mg-event="mg_contact_click" data-mg-label="process_contact" data-mg-placement="content">Boş formunuzu gönderin</a>
+        <figure class="letter" data-letter>
+          <div class="letter-stage" role="img" aria-label="Canlandırma: boş kâğıt form katlanıp zarfa girer, gönderilir ve aynı form telefon ekranında açılır">
+            <svg class="letter-trail" viewBox="0 0 340 340" preserveAspectRatio="none"><path d="M120 250C190 250 220 170 330 40"/></svg>
+            <div class="letter-mail">
+              <div class="letter-back"></div>
+              <div class="letter-paper">
+                <div class="letter-fold is-middle"><i class="box" style="left:1.5em;top:1.1em"></i><i style="left:3.6em;top:2.3em"></i><i class="box" style="left:1.5em;top:3em"></i><i style="left:3.6em;top:4.2em"></i><i class="box" style="left:1.5em;top:4.9em"></i><i style="left:3.6em;top:6.1em"></i></div>
+                <div class="letter-fold is-bottom"><div><i style="top:1.6em"></i><i class="sign" style="left:1.5em"></i><i class="sign" style="left:9em"></i></div></div>
+                <div class="letter-fold is-top"><div><span>Kaşe</span><b>Bakım Formu</b><i style="top:5.6em"></i></div></div>
+              </div>
+              <div class="letter-front"></div>
+              <div class="letter-flap"></div>
+              <div class="letter-seal"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+            </div>
+            <div class="letter-phone">
+              <span class="bar">Bakım Formu</span>
+              <span class="field" style="top:6.6em"></span><span class="field" style="top:10em;--w:7em"></span>
+              <span class="tick" style="top:14.1em"></span><span class="tick" style="top:16.4em;--w:7.5em"></span><span class="tick" style="top:18.7em;--w:5em"></span>
+              <span class="sign" style="top:21em"><svg viewBox="0 0 120 40"><path d="M6 28c9-22 17-25 16-9-1 13-7 14-5 5 3-12 14-13 13-3-1 8 7 7 11-1 3-6 8-6 7 1-1 6 6 6 11 0 6-8 12-7 12-1 0 7 14 5 40-7"/></svg></span>
+            </div>
+            <div class="letter-done"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Ekranınız hazır</div>
+          </div>
+          <figcaption>Örnek gösterim<button type="button" class="letter-replay" hidden>Tekrar oynat</button></figcaption>
+        </figure>
       </div>
       <ol class="process-list">
-        <li><h3>Formunuzu gönderirsiniz</h3><p>Boş formunuzun fotoğrafı yeterli. Üzerinde müşteri bilgisi veya imza olmasın.</p><p class="process-gain"><strong>Elinize geçen:</strong> Formunuzun dijitale nasıl uyarlanacağına dair ilk değerlendirme.</p></li>
-        <li><h3>Kapsamı netleştiririz</h3><p>Kaç form olacağını, kimlerin hangi cihazdan kullanacağını ve servis çağrısı takibi gerekip gerekmediğini konuşuruz.</p><p class="process-gain"><strong>Elinize geçen:</strong> Nelerin dahil olduğunu madde madde yazan teklif ve tek seferlik proje bedeli.</p></li>
-        <li><h3>Sistemi size göre uyarlarım</h3><p>Alanlar, logo ve iş akışı firmanıza göre düzenlenir.</p><p class="process-gain"><strong>Elinize geçen:</strong> Kendi formunuzla deneyebileceğiniz bir ekran.</p></li>
-        <li><h3>Teslim ederim, sonrasında da buradayım</h3><p>Anlaştığımız kapsamda eksik kalan işleri ve benden kaynaklanan yazılım hatalarını ücretsiz düzeltirim.</p><p class="process-gain"><strong>Elinize geçen:</strong> Firmanıza özel, çalışan sistem.</p></li>
+        <li><h3>Formunuzu gönderirsiniz</h3><p>Boş formunuzun fotoğrafı yeterli. Üzerinde müşteri bilgisi veya imza olmasın.</p><p class="process-gain"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Formunuzun dijitale nasıl uyarlanacağına dair ilk değerlendirmemi paylaşırım.</p></li>
+        <li><h3>Kapsamı netleştiririz</h3><p>Kaç form olacağını, kimlerin hangi cihazdan kullanacağını ve servis çağrısı takibi gerekip gerekmediğini konuşuruz.</p><p class="process-gain"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Nelerin dahil olduğunu madde madde yazan teklifi ve tek seferlik proje bedelini iletirim.</p></li>
+        <li><h3>Sistemi size göre uyarlarım</h3><p>Alanlar, logo ve iş akışı firmanıza göre düzenlenir.</p><p class="process-gain"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Kendi formunuzla deneyebileceğiniz bir ekran hazırlarım.</p></li>
+        <li><h3>Teslim ederim, sonrasında da buradayım</h3><p>Anlaştığımız kapsamda eksik kalan işleri ve benden kaynaklanan yazılım hatalarını ücretsiz düzeltirim.</p><p class="process-gain"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Firmanıza özel sisteminiz kullanıma hazır olur.</p></li>
       </ol>
       <p class="process-note">Sunucu ve işletme giderleri firmanıza aittir. Bakım ve yeni geliştirmeler ayrıca fiyatlandırılır.</p>
     </div>
