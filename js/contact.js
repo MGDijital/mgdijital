@@ -27,6 +27,15 @@
     emailCta.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message.join('\r\n'))}`;
     whatsappCta.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message.join('\n'))}`;
 
+    // Seçilen kanalın simgesi bir kez uçar; bağlantıyı bekletmez.
+    for (const cta of [emailCta, whatsappCta]) {
+        const icon = cta.querySelector('.cta-icon');
+        cta.addEventListener('click', () => icon.classList.add('is-sending'));
+        icon.addEventListener('animationend', event => {
+            if (event.animationName === 'icon-send') icon.classList.remove('is-sending');
+        });
+    }
+
     // Kopyala düğmesi yalnızca JavaScript açıkken görünür.
     const copyButton = document.getElementById('copyEmail');
     const copyStatus = document.getElementById('copyStatus');

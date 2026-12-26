@@ -80,10 +80,10 @@
 .page-home .preview-caption { position: absolute; top: calc(100% + 18px); width: 100%; margin: 0; text-align: center; color: var(--muted); font-size: .75rem; }
 .page-home .trust-strip { background: #fff; border-bottom: 1px solid #ececf0; }
 .page-home .trust-inner { min-height: 104px; display: flex; justify-content: space-between; align-items: center; gap: 25px; }
-.page-home .trust-copy { max-width: 220px; color: var(--muted); font-size: .8rem; line-height: 1.6; }
-.page-home .trust-items { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 38px; color: #414147; font-size: .8rem; }
-.page-home .trust-items span { display: inline-flex; align-items: center; gap: 9px; }
-.page-home .trust-items .ico { color: var(--green); }
+.page-home .trust-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; color: #414147; font-size: .8rem; }
+.page-home .trust-group strong { color: var(--ink); font-size: .88rem; font-weight: 650; }
+.page-home .trust-group span { display: inline-flex; align-items: center; gap: 9px; }
+.page-home .trust-group .ico { color: var(--green); }
 .page-home .content-section { padding: var(--section-space) 0; background: var(--white); }
 .page-home h2 { margin: 16px 0 22px; font-size: clamp(2.1rem, 3.6vw, 3.35rem); line-height: 1.12; font-weight: 600; }
 .page-home .section-intro { max-width: 640px; color: var(--muted); font-size: 1rem; line-height: 1.8; }
@@ -180,9 +180,9 @@
   .page-home .floating-note { right: 12px; bottom: -18px; padding: 12px 16px; }
   .page-home .preview-caption { top: calc(100% + 32px); }
   .page-home .hero-visual { margin-bottom: 66px; }
-  .page-home .trust-inner { align-items: center; flex-direction: column; justify-content: center; padding-block: 25px; gap: 15px; }
-  .page-home .trust-copy { max-width: none; text-align: center; }
-  .page-home .trust-items { justify-content: center; gap: 14px 24px; }
+  .page-home .trust-inner { align-items: center; flex-direction: column; justify-content: center; padding-block: 28px; gap: 24px; }
+  .page-home .trust-group { justify-content: center; gap: 10px 24px; }
+  .page-home .trust-group strong { flex-basis: 100%; text-align: center; }
   .page-home .problem-grid, .page-home .about-grid { grid-template-columns: 1fr; gap: 38px; }
   .page-home .problem-grid > div > .section-intro { max-width: none; }
   .page-home .solution-panel { padding: 32px; }
@@ -229,7 +229,6 @@
   .page-home .floating-note small { font-size: .6rem; }
   .page-home .preview-caption { top: calc(100% + 38px); }
   .page-home .hero-visual { margin-bottom: 72px; }
-  .page-home .trust-items { font-size: .78rem; gap: 12px 20px; }
   .page-home h2 { font-size: 2.15rem; }
   .page-home .section-head { margin-bottom: 32px; }
   .page-home .section-intro { font-size: .94rem; }
@@ -387,8 +386,6 @@
 }
 
 /* Motion: every effect ends in the plain layout, so nothing depends on it. */
-.page-home .btn .ico { transition: transform .18s ease; }
-.page-home .btn:is(:hover, :focus-visible) .ico { transform: translateX(4px); }
 .page-home :is(.hero-actions, .contact-actions, .nav-links) .btn-primary:is(:hover, :focus-visible) .ico { transform: translate(3px, -3px); }
 .page-home .hero-actions .btn-ghost:is(:hover, :focus-visible) .ico { transform: translateY(4px); }
 
@@ -434,10 +431,6 @@
   .page-home .floating-note { animation: note-settle .5s .5s cubic-bezier(.2, .9, .3, 1.25) backwards; }
   .page-home .floating-icon path { stroke-dasharray: 24; animation: draw-line .35s .95s ease-out backwards; --from: 24; }
   .page-home .hero-actions .btn-primary .ico { animation: arrow-nudge .55s 1.7s ease-in-out 2; }
-
-  /* js/home.js adds .will-rise only to blocks that start below the screen. */
-  .page-home .will-rise { opacity: .35; translate: var(--rise-x, 0) var(--rise-y, 26px); }
-  .page-home .will-rise.is-in { opacity: 1; translate: none; transition: opacity .45s ease-out var(--wait, 0s), translate .45s cubic-bezier(.2, .7, .2, 1) var(--wait, 0s); }
   .page-home .case-side.will-rise { --rise-x: -30px; --rise-y: 0; }
   .page-home .case-arrow ~ .case-side.will-rise { --rise-x: 30px; }
   @media (max-width: 780px) { .page-home .case-stage .case-side.will-rise { --rise-x: 0; --rise-y: 26px; } }
@@ -458,9 +451,6 @@
   .page-home .letter.is-playing .letter-phone { animation: phone-in .6s 3.75s cubic-bezier(.2, .9, .3, 1.12) both; }
   .page-home .letter.is-playing .letter-done { animation: pop-in .35s 4.35s cubic-bezier(.3, 1.4, .5, 1) both; }
 }
-@keyframes note-settle { from { opacity: 0; transform: translateY(18px) scale(.96); } }
-@keyframes draw-line { from { stroke-dashoffset: var(--from); } to { stroke-dashoffset: 0; } }
-@keyframes arrow-nudge { 50% { translate: 3px -3px; } }
 @keyframes fold-up { from { transform: perspective(90em) rotateX(0); } to { transform: perspective(90em) rotateX(180deg); background: #f3eddc; } }
 @keyframes fold-down { from { transform: perspective(90em) rotateX(0); } to { transform: perspective(90em) rotateX(-180deg); background: #f8f2e2; } }
 @keyframes fold-hide { 0%, 50% { opacity: 1; } 50.1%, 100% { opacity: 0; } }

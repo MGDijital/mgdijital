@@ -1,11 +1,14 @@
-/* Home page motion. Blocks already on screen never move; without this file the page is static. */
+/* Home and service page motion. Blocks already on screen never move; without this file the page is static. */
 (() => {
   'use strict';
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (calm || !('IntersectionObserver' in window)) return;
 
   // Read every position first, then change classes, so the page is laid out once.
-  const groups = ['.solution-card', '.step-card', '.case-side', '.sector-card', '.process-list li'];
+  const groups = [
+    '.solution-card', '.step-card', '.case-side', '.sector-card', '.process-list li',
+    '.service-card', '.service-steps > li', '.template-showcase'
+  ];
   const fold = window.innerHeight;
   const blocks = groups.flatMap((selector) => [...document.querySelectorAll(selector)])
     .map((node) => ({ node, box: node.getBoundingClientRect() }))

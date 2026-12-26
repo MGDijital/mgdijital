@@ -107,6 +107,18 @@ html { scroll-padding-top: 100px; scroll-behavior: smooth; }
   .mg-site .mg-consent-actions button { flex: 1 1 auto; }
 }
 .mg-error a.brand:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+/* Shared motion. js/motion.js adds .will-rise only to blocks that start below the screen. */
+.mg-site .btn .ico { transition: transform .18s ease; }
+.mg-site .btn:is(:hover, :focus-visible) .ico { transform: translateX(4px); }
+.mg-site .btn:is(:hover, :focus-visible) .ico-out { transform: translate(3px, -3px); }
+.mg-site .btn:is(:hover, :focus-visible) .ico-down { transform: translateY(4px); }
+@media (prefers-reduced-motion: no-preference) {
+  .mg-site .will-rise { opacity: .35; translate: var(--rise-x, 0) var(--rise-y, 26px); }
+  .mg-site .will-rise.is-in { opacity: 1; translate: none; transition: opacity .45s ease-out var(--wait, 0s), translate .45s cubic-bezier(.2, .7, .2, 1) var(--wait, 0s); }
+}
+@keyframes note-settle { from { opacity: 0; transform: translateY(18px) scale(.96); } }
+@keyframes draw-line { from { stroke-dashoffset: var(--from); } to { stroke-dashoffset: 0; } }
+@keyframes arrow-nudge { 50% { translate: var(--nudge, 3px -3px); } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .mg-site *, .mg-site *::before, .mg-site *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
