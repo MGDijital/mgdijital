@@ -94,6 +94,8 @@
 .page-contact .cta-icon svg { width: 24px; height: 24px; }
 .page-contact .cta-text strong { font-size: 14px; font-weight: 600; }
 .page-contact .cta-text small { font-size: 12px; margin-top: 5px; opacity: 1; }
+.page-contact .contact-custom { margin-top: 18px; color: var(--muted); font-size: .94rem; line-height: 1.6; }
+.page-contact .contact-custom a { display: inline-block; padding-block: 10px; color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .page-contact .contact-direct { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 20px; }
 .page-contact .contact-direct > span { display: inline-flex; flex-wrap: wrap; align-items: center; column-gap: 6px; min-width: 0; }
 .page-contact .contact-direct a { display: inline-flex; align-items: center; min-width: 0; min-height: var(--target); color: var(--blue); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }

@@ -31,6 +31,9 @@
 .page-home .hero-actions .btn-primary:hover { filter: brightness(.94); }
 .page-home .hero-actions .btn-ghost { background: var(--white); border-color: var(--control-line); color: var(--ink); }
 .page-home .hero-actions .btn-ghost:hover { background: var(--surface); border-color: var(--blue); }
+.page-home .hero-copy > .hero-custom { margin-bottom: 18px; font-size: .94rem; line-height: 1.6; }
+.page-home .hero-custom a { display: inline-block; padding-block: 6px; color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.page-home .hero-custom a:hover { color: var(--action-hover); }
 .page-home .hero-proof { display: flex; justify-content: center; flex-wrap: wrap; gap: 22px; font-size: .83rem; color: var(--muted); }
 .page-home .hero-proof span { display: inline-flex; align-items: center; gap: 7px; }
 .page-home .check { color: var(--green); font-weight: 500; }
