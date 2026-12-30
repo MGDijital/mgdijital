@@ -15,7 +15,7 @@
   --display: var(--body);
   --wrap: 1200px;
   --gutter: clamp(1rem, 4.8vw, 2.5rem);
-  --section-space: clamp(3.5rem, 8vw, 7rem);
+  --section-space: clamp(3rem, 6vw, 5rem);
   --target: 44px;
   --radius: 24px;
   --shadow: 0 16px 48px #10243a0a;
@@ -90,6 +90,19 @@ html { scroll-padding-top: 100px; scroll-behavior: smooth; }
 .mg-site .mg-consent-actions button[data-mg-consent="accept"] { border-color: var(--blue); color: #fff; background: var(--blue); }
 .mg-site .mg-consent-actions button:hover { box-shadow: 0 0 0 2px #23699e33; }
 .mg-site .mg-consent-settings { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; color: inherit; background: none; font: inherit; font-size: .75rem; text-decoration: underline; text-underline-offset: 4px; }
+/* Geniş ekranda izin kutusu dar bir sütundur; ortadaki başlık ve düğmeleri kapatmaz. */
+@media (min-width: 1181px) {
+  .mg-site .mg-consent { inset-inline-end: 16px; inset-block-end: 16px; width: 296px; padding: 16px; }
+  .mg-site .mg-consent p { margin: 6px 0 14px; font-size: .8125rem; line-height: 1.5; }
+  .mg-site .mg-consent-actions { gap: 8px; flex-wrap: nowrap; }
+  .mg-site .mg-consent-actions button { flex: 1 1 auto; padding-inline: 8px; font-size: .8125rem; white-space: nowrap; }
+}
+/* Orta genişlikte yazı ve düğmeler yan yana, altta ince bir şerit olur. */
+@media (min-width: 601px) and (max-width: 1180px) {
+  .mg-site .mg-consent:not([hidden]) { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 24px; inset: auto 16px max(16px, env(safe-area-inset-bottom)); width: auto; padding: 14px 20px; }
+  .mg-site .mg-consent p { margin: 0; font-size: .8125rem; line-height: 1.45; }
+  .mg-site .mg-consent-actions { grid-area: 1 / 2 / span 2; flex-direction: column; gap: 8px; }
+}
 @media (max-width: 1000px) {
   .mg-site .nav-inner { flex-wrap: wrap; gap: 12px; padding-block: 12px; }
   .mg-site .nav-links { width: 100%; flex-wrap: wrap; gap: 6px 20px; }
@@ -103,8 +116,8 @@ html { scroll-padding-top: 100px; scroll-behavior: smooth; }
   .mg-site .nav-inner, .mg-site .navin { min-height: 68px; }
   :is(.mg-site, .mg-demo, .mg-error) .brand .site-logo { width: 36px; height: 36px; }
   :is(.mg-site, .mg-demo, .mg-error) .brand-name > small { max-inline-size: 9rem; text-wrap: balance; }
-  .mg-site .mg-consent { inset: auto 12px max(12px, env(safe-area-inset-bottom)); width: auto; max-height: calc(100dvh - 24px); padding: 14px 16px; border-radius: 18px; }
-  .mg-site .mg-consent p { margin: 4px 0 12px; font-size: .8125rem; line-height: 1.45; }
+  .mg-site .mg-consent { inset: auto 12px max(12px, env(safe-area-inset-bottom)); width: auto; max-height: calc(100dvh - 24px); padding: 12px 14px; border-radius: 18px; }
+  .mg-site .mg-consent p { margin: 2px 0 10px; font-size: .8125rem; line-height: 1.4; }
   .mg-site .mg-consent-actions button { flex: 1 1 auto; }
 }
 .mg-error a.brand:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }

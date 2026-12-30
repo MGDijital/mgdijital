@@ -88,7 +88,7 @@
 .page-home .trust-group span { display: inline-flex; align-items: center; gap: 9px; }
 .page-home .trust-group .ico { color: var(--green); }
 .page-home .content-section { padding: var(--section-space) 0; background: var(--white); }
-.page-home h2 { margin: 16px 0 22px; font-size: clamp(2.1rem, 3.6vw, 3.35rem); line-height: 1.12; font-weight: 600; }
+.page-home h2 { margin: 0 0 22px; font-size: clamp(2.1rem, 3.6vw, 3.35rem); line-height: 1.12; font-weight: 600; }
 .page-home .section-intro { max-width: 640px; color: var(--muted); font-size: 1rem; line-height: 1.8; }
 .page-home .section-head { margin-bottom: 48px; }
 .page-home .section-head.center { max-width: 760px; margin-inline: auto; text-align: center; }
@@ -202,8 +202,8 @@
   .page-home .footer-links { justify-content: flex-start; }
 }
 @media (max-width: 520px) {
-  .page-home .hero { padding-top: 42px; }
-  .page-home .hero h1 { font-size: clamp(2.1rem, calc(1.05rem + 6.5vw), 3.2rem); margin-block: 20px; }
+  .page-home .hero { padding-top: 26px; }
+  .page-home .hero h1 { font-size: clamp(2.1rem, calc(1.05rem + 6.5vw), 3.2rem); margin-block: 14px; }
   .page-home .hero-tag { font-size: .77rem; }
   .page-home .hero-copy > p { font-size: 1rem; line-height: 1.68; }
   .page-home .hero-actions { display: grid; width: min(100%, 19.5rem); gap: 10px; margin: 25px auto 22px; }
