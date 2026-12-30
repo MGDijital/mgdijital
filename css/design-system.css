@@ -103,7 +103,8 @@ html { scroll-padding-top: 100px; scroll-behavior: smooth; }
   .mg-site .nav-inner, .mg-site .navin { min-height: 68px; }
   :is(.mg-site, .mg-demo, .mg-error) .brand .site-logo { width: 36px; height: 36px; }
   :is(.mg-site, .mg-demo, .mg-error) .brand-name > small { max-inline-size: 9rem; text-wrap: balance; }
-  .mg-site .mg-consent { inset: auto 12px max(12px, env(safe-area-inset-bottom)); width: auto; max-height: calc(100dvh - 24px); padding: 18px; border-radius: 18px; }
+  .mg-site .mg-consent { inset: auto 12px max(12px, env(safe-area-inset-bottom)); width: auto; max-height: calc(100dvh - 24px); padding: 14px 16px; border-radius: 18px; }
+  .mg-site .mg-consent p { margin: 4px 0 12px; font-size: .8125rem; line-height: 1.45; }
   .mg-site .mg-consent-actions button { flex: 1 1 auto; }
 }
 .mg-error a.brand:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }

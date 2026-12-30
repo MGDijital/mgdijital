@@ -21,11 +21,27 @@
         'Kaynak: iletişim sayfası'
     ];
 
+    // Servis formu dışında bir yazılım fikri olanlar için ayrı taslak.
+    const customMessage = [
+        'Merhaba,',
+        '',
+        'Şirketimiz için bir yazılım fikrim var, konuşmak istiyorum.',
+        '',
+        'Firma ve faaliyet alanı:',
+        'Bu işi bugün nasıl yapıyoruz:',
+        'Neyin değişmesini istiyoruz:',
+        '',
+        'Teşekkürler.',
+        '',
+        'Kaynak: özel yazılım'
+    ];
+
     const emailCta = document.getElementById('emailCta');
     const whatsappCta = document.getElementById('whatsappCta');
 
     emailCta.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message.join('\r\n'))}`;
     whatsappCta.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message.join('\n'))}`;
+    document.getElementById('customCta').href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(customMessage.join('\n'))}`;
 
     // Seçilen kanalın simgesi bir kez uçar; bağlantıyı bekletmez.
     for (const cta of [emailCta, whatsappCta]) {
